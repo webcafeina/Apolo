@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#fbf8f1"/>
+  <line x1="60" y1="80" x2="340" y2="80" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="200" y="140" text-anchor="middle" font-family="Liberation Serif" font-size="58" fill="#1b1b1b">Librería</text>
+  <text x="200" y="172" text-anchor="middle" font-family="Liberation Serif" font-style="italic" font-size="20" fill="#7a1f2b">del Puente</text>
+  <line x1="60" y1="192" x2="340" y2="192" stroke="#1b1b1b" stroke-width="1.5"/>
+  <text x="200" y="214" text-anchor="middle" font-family="Liberation Sans" font-size="11" fill="#555555" letter-spacing="2">LIBROS NUEVOS Y DE OCASIÓN</text>
+</svg>

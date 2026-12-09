@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#ffffff"/>
+  <path d="M70 165 C70 105 115 75 170 78 C168 135 135 170 78 172 Z" fill="#3e9b4f"/>
+  <path d="M80 162 C105 140 130 118 160 88" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="190" y="128" font-family="DejaVu Sans" font-weight="bold" font-size="42" fill="#2f3b2f">Hoja</text>
+  <text x="190" y="168" font-family="DejaVu Sans" font-size="38" fill="#3e9b4f">Verde</text>
+  <text x="190" y="192" font-family="DejaVu Sans" font-size="12" fill="#6b7a6b">huerta ecológica</text>
+</svg>

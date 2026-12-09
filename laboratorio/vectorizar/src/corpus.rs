@@ -77,6 +77,11 @@ pub fn casos(raiz: &std::path::Path) -> Vec<Caso> {
     svg(&mut v, "apolo-icono".into(), Grupo::Ilustraciones, raiz.join("../../frontend/src/marca/icono.svg"), 512, true);
     // Y su versión en colores planos (pruebas/vector/apolo-plano.svg): la de la web.
     svg(&mut v, "apolo-plano".into(), Grupo::Logotipos, raiz.join("../../pruebas/vector/apolo-plano.svg"), 512, true);
+    // Logos con texto (2026-12-09), hechos para el banco a raíz de Aldea: texto pequeño, letras con degradado,
+    // serifas, una tarjeta de visita. Fuentes libres fijas (imagen.rs).
+    for i in ["marea", "cafe", "libreria", "hoja", "tarjeta", "aurora"] {
+        svg(&mut v, format!("texto-{i}"), Grupo::Logotipos, f(&format!("logos/{i}.svg")), 400, true);
+    }
     for e in ["1f600", "1f34e", "1f680", "1f308", "1f981", "1f33b", "1f355", "1f3a8"] {
         svg(&mut v, format!("noto-{e}"), Grupo::Ilustraciones, f(&format!("noto/emoji_u{e}.svg")), 512, true);
     }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#ffffff"/>
+  <rect x="0" y="0" width="12" height="240" fill="#c2410c"/>
+  <text x="36" y="58" font-family="DejaVu Sans" font-weight="bold" font-size="24" fill="#111827">Lucía Méndez</text>
+  <text x="36" y="80" font-family="DejaVu Sans" font-size="13" fill="#c2410c">Arquitecta técnica</text>
+  <text x="36" y="140" font-family="DejaVu Sans" font-size="12" fill="#374151">C/ Pintores, 14 · 10003 Cáceres</text>
+  <text x="36" y="160" font-family="DejaVu Sans" font-size="12" fill="#374151">927 000 000 · 600 000 000</text>
+  <text x="36" y="180" font-family="DejaVu Sans" font-size="12" fill="#374151">lucia@ejemplo.es</text>
+  <text x="36" y="200" font-family="DejaVu Sans" font-size="12" fill="#374151">www.ejemplo.es</text>
+</svg>

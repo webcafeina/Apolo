@@ -22,8 +22,31 @@ impl Rgba {
     }
 }
 
+/// Las fuentes de los logos con texto (`corpus/fuentes/logos`), siempre las mismas: DejaVu (licencia de
+/// Bitstream Vera) y Liberation (OFL), de los paquetes del sistema. Sin ellas, resvg no pinta el texto.
+fn fuentes() -> std::sync::Arc<usvg::fontdb::Database> {
+    static F: std::sync::OnceLock<std::sync::Arc<usvg::fontdb::Database>> = std::sync::OnceLock::new();
+    F.get_or_init(|| {
+        let mut db = usvg::fontdb::Database::new();
+        for f in [
+            "dejavu/DejaVuSans.ttf",
+            "dejavu/DejaVuSans-Bold.ttf",
+            "liberation/LiberationSans-Regular.ttf",
+            "liberation/LiberationSans-Bold.ttf",
+            "liberation/LiberationSerif-Regular.ttf",
+            "liberation/LiberationSerif-Bold.ttf",
+            "liberation/LiberationSerif-Italic.ttf",
+        ] {
+            let _ = db.load_font_file(format!("/usr/share/fonts/truetype/{f}"));
+        }
+        std::sync::Arc::new(db)
+    })
+    .clone()
+}
+
 fn opciones(suavizado: bool) -> usvg::Options<'static> {
     let mut o = usvg::Options::default();
+    o.fontdb = fuentes();
     if !suavizado {
         o.shape_rendering = usvg::ShapeRendering::CrispEdges;
     }

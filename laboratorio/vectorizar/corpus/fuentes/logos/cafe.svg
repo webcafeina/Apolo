@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#f6efe4"/>
+  <rect x="50" y="55" width="300" height="150" rx="22" fill="#5b3a29"/>
+  <rect x="62" y="67" width="276" height="126" rx="14" fill="none" stroke="#e9c98f" stroke-width="2"/>
+  <text x="200" y="128" text-anchor="middle" font-family="Liberation Serif" font-weight="bold" font-size="32" fill="#f6efe4" letter-spacing="1">CAFÉ TOSTADO</text>
+  <text x="200" y="162" text-anchor="middle" font-family="Liberation Sans" font-size="14" fill="#e9c98f" letter-spacing="3">DESDE 1987 · CÁCERES</text>
+</svg>

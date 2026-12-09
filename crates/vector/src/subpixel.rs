@@ -781,10 +781,13 @@ pub fn simplificar(p: &[Pt], tol: f64) -> Vec<Pt> {
     fn dp(p: &[Pt], tol: f64, out: &mut Vec<Pt>) {
         let (a, b) = (p[0], p[p.len() - 1]);
         let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-        let l = (dx * dx + dy * dy).sqrt().max(1e-9);
+        let l2 = (dx * dx + dy * dy).max(1e-18);
         let (mut im, mut dm) = (0, 0.0);
         for (i, q) in p.iter().enumerate().take(p.len() - 1).skip(1) {
-            let d = ((q.0 - a.0) * dy - (q.1 - a.1) * dx).abs() / l;
+            // La distancia al segmento, no a la recta: en una horquilla (el travesaño de una «e», que va y vuelve
+            // por el mismo sitio) la punta cae sobre la recta, se perdía, y el polígono cruzaba la letra.
+            let s = (((q.0 - a.0) * dx + (q.1 - a.1) * dy) / l2).clamp(0.0, 1.0);
+            let d = ((q.0 - a.0 - s * dx).powi(2) + (q.1 - a.1 - s * dy).powi(2)).sqrt();
             if d > dm {
                 dm = d;
                 im = i;

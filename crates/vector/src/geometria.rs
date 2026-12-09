@@ -47,7 +47,7 @@ pub fn area_forma(f: &crate::modelo::Forma) -> f64 {
     }
 }
 
-/// El contorno de una forma como polígono: cada cúbica en 8 tramos; el círculo y la elipse, en 32.
+/// El contorno de una forma como polígono: cada cúbica en 8 tramos, cada recta en 4; el círculo y la elipse, en 32.
 pub fn puntos_forma(f: &crate::modelo::Forma) -> Vec<P> {
     use crate::modelo::{Forma, Tramo};
     let vuelta = |c: P, rx: f64, ry: f64, ang: f64| -> Vec<P> {
@@ -67,7 +67,14 @@ pub fn puntos_forma(f: &crate::modelo::Forma) -> Vec<P> {
             let mut p = Vec::new();
             for s in t {
                 match *s {
-                    Tramo::Linea(a, _) => p.push(a),
+                    // La recta también en trozos: con solo su arranque, `desvio` no veía una recta larga que
+                    // cruzaba el ojo de una «e» de 10 px, porque sus dos extremos sí caían sobre el contorno.
+                    Tramo::Linea(a, b) => {
+                        for k in 0..4 {
+                            let u = k as f64 / 4.0;
+                            p.push((a.0 + (b.0 - a.0) * u, a.1 + (b.1 - a.1) * u));
+                        }
+                    }
                     Tramo::Cubica(a, b, c, d) => {
                         for k in 0..8 {
                             let u = k as f64 / 8.0;

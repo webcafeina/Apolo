@@ -73,6 +73,13 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
     152) porque no había azul marino puro cerca. Esos 342 falsos naranjas hacían del naranja un degradado de naranja a
     gris, y el subtítulo naranja salía gris y sin tilde. De 68,4 a 80,6 (Vectorizer.ai, 77,6). A 60 rompía el borde
     de las letras con degradado de marea (−20).
+12. **Dos fallos de geometría que dejaban pasar un pico** en una letra pequeña. La simplificación del polígono
+    (`subpixel::simplificar`, Douglas-Peucker) medía la distancia a la recta y no al segmento: en una horquilla, como
+    el travesaño de una «e» de 10 px, que va y vuelve por el mismo sitio, la punta cae sobre la recta y se perdía, y
+    el polígono cruzaba el ojo de la letra. Y `geometria::puntos_forma`, que usa la comprobación del punto 10, tomaba
+    de cada recta solo su arranque: una recta larga con los dos extremos sobre el contorno no se apartaba de él en
+    ningún punto que se mirase. Ahora cada recta va en cuatro trozos. En el banco, igual (85,02; Aldea, de 61,5 a
+    62,3), pero con otras mezclas la «e» de marea salía rota y la nota caía de 83,6 a 63.
 
 ## Alternativas descartadas
 
@@ -130,14 +137,15 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
   | Motor de la 1.1.3 | 73,86 | 30 | 0,57 MB |
   | Con los ocho primeros cambios | 84,05 | 8 | 1,05 MB |
   | Con diez | 84,76 | 5 | 1,07 MB |
-  | **Ahora** | **85,01** | **4** | 1,06 MB |
+  | Con once | 85,01 | 4 | 1,06 MB |
+  | **Ahora** | **85,02** | **4** | 1,06 MB |
 
   Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
   41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 80,6 (77,6),
-  marea de 72,1 a 83,6 (78,1). **Aldea, de 47,2 a 61,5** (Vectorizer.ai 55,5).
+  marea de 72,1 a 83,6 (78,1). **Aldea, de 47,2 a 62,3** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
   (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10; tras el 11, una: el icono de
-  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos), y quitar las variables de los bucles no cambió nada más que el
+  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; el 12, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros

@@ -10,11 +10,11 @@
 > **winget**: el #491138 pasó toda la validación y espera moderador (New-Package) desde el 27-nov. **`serde_json`
 > 1.0.157** por tres avisos nuevos, en `main` y para la próxima versión (decisión del cliente, `siguiente.md`). **Vectorizar al
 > nivel de Vectorizer.ai** (el cliente: «no solo mejorar el logo para Aldea»): **hecho en el motor, sin publicar** (ADR
-> 0041, once cambios). En los 49 dibujos con referencia de Vectorizer.ai, **85,0 frente a 80,7** (el motor de la 1.1.3,
+> 0041, doce cambios). En los 49 dibujos con referencia de Vectorizer.ai, **85,0 frente a 80,7** (el motor de la 1.1.3,
 > 73,9), con menos peso que ellos; 4 casos a más de un punto por debajo (antes 30), ninguno de texto: tarjeta 80,6,
 > marea 83,6 y librería 80,5, ya por encima. El cliente vio la galería (artefacto privado «Apolo frente a
 > Vectorizer.ai», con Aldea y las dos tarjetas a petición suya): «en general lo veo bastante bien». **Siguiente**: el
-> texto pequeño de Aldea, que gana en nota (61,5 frente a 55,5) pero sale áspero y con huecos: cada letra queda
+> texto pequeño de Aldea, que gana en nota (62,3 frente a 55,5) pero sale áspero y con huecos: cada letra queda
 > repartida entre el gris del texto y el verde oscuro de la última «a». Luego el cohete (−8,7) y el arcoíris (−5,8).
 
 > **PARADA AQUÍ (2026-11-27, 12:49 UTC): v1.1.3 PUBLICADA.** Borrador revisado: 50/50 sumas, 20 copias con

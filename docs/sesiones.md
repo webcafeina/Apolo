@@ -4,6 +4,30 @@ Bitácora: qué se hizo en cada sesión, la más reciente arriba. La plantilla e
 
 ---
 
+## 2026-12-09 · Vectorizar al nivel de Vectorizer.ai
+
+- Al empezar: Security sin novedades (los 7 de Scorecard de siempre). Chocolatey aprobó la 1.1.2 y la 1.1.3 el 2-dic;
+  la prueba de `choco install` queda aplazada (decisión del cliente). `serde_json` 1.0.157 por tres avisos nuevos
+  (`c2916ed`), **para las notas de la próxima versión** (decisión del cliente).
+- El cliente pidió llevar vectorizar «al nivel de excelencia de Vectorizer.ai, no solo mejorar el logo para Aldea».
+  Pasó por Vectorizer.ai los logos que le preparé (`capturas/vectorizar/`); el banco ganó seis logos con texto
+  (`5df739b`) y llega a 49 dibujos con referencia.
+- **ADR 0041, catorce cambios** en `crates/vector` (`dc64097` … `b945422`): colores de trazos finos y «fuertes»,
+  contorno que conserva la tinta, retirar la capa de debajo, mezclas con el color que las explica, comprobar área y
+  desvío de las formas pequeñas, vecinas por contacto en degradados, el par entre toda la paleta, Douglas-Peucker al
+  segmento, el radial que no vale deja paso al lineal y el borde de letra pequeña como fondo y tinta.
+- **Verificado** en el banco (`laboratorio/vectorizar`, 62 casos): 49 dibujos, **85,19 frente a 80,65** de
+  Vectorizer.ai (la 1.1.3, 73,86), 0,97 MB frente a 1,11. Cada cambio, como constante, da exactamente lo mismo que su
+  variante con variables de entorno. `make comprobar` y CI en verde en cada subida; Security sin novedades tras cada una.
+- **Galería privada** «Apolo frente a Vectorizer.ai» (https://claude.ai/artifact/QfbRtDY7iXSSxnwqxqKcXs), con Aldea a
+  petición del cliente: «en general lo veo bastante bien». El punto 14 (texto pequeño de Aldea macizo, a cambio de
+  bajar en nota librería, la pizza y los dos cafés sin defecto visible) se le enseñó en una sección «Por decidir» y lo
+  aceptó: «es aceptable, mételo ya».
+- **Queda** (→ `siguiente.md`): el cohete (−8,6) y el arcoíris (−5,8); luego recuperar librería, la pizza y el café
+  de OpenMoji, y la bici. Nada publicado: va en la próxima versión.
+
+---
+
 ## 2026-11-27 · La 1.1.2, publicada
 
 - Al empezar (Álvaro): el VPS se reinició el 24-nov y Claude Code pasó a la instalación nativa; nada perdido. Apolo

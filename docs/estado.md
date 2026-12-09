@@ -4,6 +4,15 @@
 
 ## Dónde se paró, y por dónde se sigue
 
+> **PARADA AQUÍ (2026-12-09, tarde)**: todo subido (`b945422`, CI en verde, Security sin novedades); árbol limpio.
+> **Siguiente acción**: el cohete de noto (`noto-1f680`, −8,6) y luego el arcoíris (`noto-1f308`, −5,8). Cómo se
+> trabaja: `laboratorio/vectorizar/salida-variantes/variantes.sh "nombre:VAR=x …"` y `comparar.py final8 nombre -d`
+> (fuera de git; `final8.csv` es el banco de ahora, 85,19), con el entorno de clang del Makefile
+> (`APOLO_CLANG=$HOME/.local/llvm18/bin LD_LIBRARY_PATH=$HOME/.local/llvm18/compat`). Cada cambio que se queda:
+> constante sin variables de entorno, mismo resultado que la variante, punto en la ADR 0041, `make comprobar`,
+> commit, CI, Security, y la galería con `galeria/construir.py <csv>` y `publish_files` (versión viva
+> `1796820193-6a29`). Las imágenes de la sección «Decidido» salen de `salida-variantes/decision/construir.py`.
+
 > **2026-12-09**: Security sin novedades (los 7 de Scorecard de siempre). **Chocolatey aprobó la 1.1.2 y la 1.1.3
 > el 2-dic.** La prueba de `choco install apolo` (el marcador del gestor) **queda aplazada por decisión del cliente**:
 > su Windows tiene Apolo instalado con el instalador de la web; se hará si algún día lo instala con Chocolatey.

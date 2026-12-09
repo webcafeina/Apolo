@@ -10,14 +10,14 @@
 > **winget**: el #491138 pasó toda la validación y espera moderador (New-Package) desde el 27-nov. **`serde_json`
 > 1.0.157** por tres avisos nuevos, en `main` y para la próxima versión (decisión del cliente, `siguiente.md`). **Vectorizar al
 > nivel de Vectorizer.ai** (el cliente: «no solo mejorar el logo para Aldea»): **hecho en el motor, sin publicar** (ADR
-> 0041, dieciséis cambios). En los 49 dibujos con referencia de Vectorizer.ai, **85,7 frente a 80,7** (el motor de la 1.1.3,
-> 73,9), con menos peso que ellos (1,00 MB frente a 1,11). El cliente vio la galería (artefacto privado «Apolo frente
+> 0041, diecisiete cambios). En los 49 dibujos con referencia de Vectorizer.ai, **86,2 frente a 80,7** (el motor de la 1.1.3,
+> 73,9), con menos peso que ellos (0,67 MB frente a 1,11). El cliente vio la galería (artefacto privado «Apolo frente
 > a Vectorizer.ai», con Aldea y las dos tarjetas a petición suya): «en general lo veo bastante bien». **El texto pequeño
 > de Aldea ya sale macizo** (punto 14, aceptado por el cliente) y **el cohete ya gana** (punto 15); el arcoíris, de 82,1 a 87,3
 > (punto 16; Vectorizer.ai 87,9), y la bici y el café de OpenMoji pasan por encima. Quedan 2 casos a más de un punto
 > por debajo: librería (−1,7) y pizza (−1,7), sin defecto que se vea (ruido de la nota). **El cliente da el vectorizado por bueno (9-dic)**; lo que queda es
 > publicarlo en la próxima versión, con `serde_json` 1.0.157 en las notas, cuando el cliente lo diga. Si se vuelve al motor: `laboratorio/vectorizar/salida-variantes/variantes.sh
-> "nombre:VAR=x …"` y `comparar.py final10 nombre -d` (fuera de git; `final10.csv` es el banco de ahora, 85,74), con el
+> "nombre:VAR=x …"` y `comparar.py final11 nombre -d` (fuera de git; `final11.csv` es el banco de ahora, 86,19), con el
 > entorno de clang del Makefile. Cada cambio que se queda: constante, mismo resultado que la variante, punto en la ADR
 > 0041, `make comprobar`, commit, CI, Security, y la galería con `galeria/construir.py <csv>` y `publish_files`.
 

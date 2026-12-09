@@ -295,7 +295,9 @@ fn pintar(
             for &q in &orden[r..] {
                 dentro[q] = true;
             }
-            let cob = subpixel::cobertura_retraida(mezcla, &dentro, k, &planos, pal, w as usize);
+            let mut cob =
+                subpixel::cobertura_retraida(mezcla, &dentro, k, &planos, pal, w as usize);
+            sin_piezas_ajenas(&mut cob, mezcla, k, w as usize, h as usize);
             let muestra = |x: f64, y: f64| -> f32 {
                 // Bilineal sobre los centros de los píxeles; fuera de la imagen, 0.
                 let (fx, fy) = (x - 0.5, y - 0.5);
@@ -492,5 +494,56 @@ mod pruebas {
         assert_eq!(radio_suavizado(&im(800, 600)), 1);
         assert_eq!(radio_suavizado(&im(1280, 1104)), 2);
         assert_eq!(radio_suavizado(&im(1414, 1414)), 2);
+    }
+}
+
+/// Un píxel es «del color de la capa» si ese color pone al menos esto de la mezcla.
+const PROPIO_MINIMO: f32 = 0.25;
+
+/// Fuera de la capa, las piezas (8-conexas, con cualquier cobertura) sin ningún píxel de su color. Como la cobertura
+/// de una capa incluye las de encima, cada forma de encima dejaba debajo su copia en cada capa inferior aunque no la
+/// tocara: los rayos del sol, enteros bajo el amarillo del disco y bajo el crema de las hojas. No se ven, pero con la
+/// retirada del borde (`subpixel::cobertura_retraida`) su contorno sale en escalones de píxel y pesa: el sol de la
+/// web pasaba de 7 KB a 29 KB. Además asomaban como un segundo filo (el doble borde de la cara de noto).
+fn sin_piezas_ajenas(cob: &mut [f32], m: &[subpixel::Mezcla], k: usize, w: usize, h: usize) {
+    let propio = |i: usize| -> bool {
+        let x = &m[i];
+        (x.a as usize == k && x.t >= PROPIO_MINIMO)
+            || (x.b as usize == k && 1.0 - x.t >= PROPIO_MINIMO)
+    };
+    let mut visto = vec![false; w * h];
+    let mut pila = Vec::new();
+    let mut pieza = Vec::new();
+    for s in 0..w * h {
+        if visto[s] || cob[s] <= 0.0 {
+            continue;
+        }
+        visto[s] = true;
+        pila.push(s);
+        pieza.clear();
+        let mut tiene = false;
+        while let Some(i) = pila.pop() {
+            pieza.push(i);
+            tiene |= propio(i);
+            let (x, y) = ((i % w) as i64, (i / w) as i64);
+            for dy in -1..=1i64 {
+                for dx in -1..=1i64 {
+                    let (nx, ny) = (x + dx, y + dy);
+                    if nx < 0 || ny < 0 || nx >= w as i64 || ny >= h as i64 {
+                        continue;
+                    }
+                    let j = ny as usize * w + nx as usize;
+                    if !visto[j] && cob[j] > 0.0 {
+                        visto[j] = true;
+                        pila.push(j);
+                    }
+                }
+            }
+        }
+        if !tiene {
+            for &i in &pieza {
+                cob[i] = 0.0;
+            }
+        }
     }
 }

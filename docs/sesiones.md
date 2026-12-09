@@ -4,6 +4,25 @@ Bitácora: qué se hizo en cada sesión, la más reciente arriba. La plantilla e
 
 ---
 
+## 2026-12-09 (tarde) · Vectorizar dado por bueno; la 1.1.4, etiquetada
+
+- **ADR 0041, puntos 15 a 17**: la línea fina del cohete, la costura rosa del arcoíris (una recta de 20 px o más
+  manda en su unión con una curva, `06749d0`) y **fuera las piezas de una capa sin ningún píxel de su color**
+  (`dca3efb`): cada forma dejaba una copia escondida en las capas de debajo, y el sol de la web pesaba 29 KB. Ahora
+  87,2 con 7 KB; los 49 dibujos, **86,19 frente a 80,65** de Vectorizer.ai, 0,67 MB (la 1.1.3, 73,86 y 0,57).
+  Por debajo, solo librería y la pizza (−1,7). Base del banco: `final11.csv`.
+- Lo del peso se le enseñó al cliente en una sección de la galería («El peso, arreglado», versión 1796835113-0145):
+  «todo perfecto». **El cliente dio el vectorizado por bueno** y el sí explícito para publicar la 1.1.4 entera.
+- **Versión 1.1.4** (`3e74822`): número, notas (con `serde_json` 1.0.157), medidas y capturas de la web y del README.
+  `make comprobar` falló dos veces y se arregló: clippy (`items_after_test_module`, `d814efb`) y la prueba del MCP que
+  contaba tres formas (la copia escondida del cuadrado; ahora dos, comprobado con y sin el cambio, `ad1fa58`).
+- CI en verde (el run `Web` del push falló en `deploy-pages`, ya visto el 27-nov; la web va con la Release);
+  Security sin novedades. **Etiqueta `v1.1.4`**; `publicar.yml` (48369079985) con todo en verde menos
+  `cli-macos-universal`, cancelado dos veces por falta de máquinas macOS en GitHub (→ trampas.md). Tercer intento en
+  marcha al cerrar; **el borrador sin publicar** (→ estado.md, los pasos de mañana).
+
+---
+
 ## 2026-12-09 · Vectorizar al nivel de Vectorizer.ai
 
 - Al empezar: Security sin novedades (los 7 de Scorecard de siempre). Chocolatey aprobó la 1.1.2 y la 1.1.3 el 2-dic;

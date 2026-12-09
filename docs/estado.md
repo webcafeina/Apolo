@@ -4,11 +4,20 @@
 
 ## Dónde se paró, y por dónde se sigue
 
-> **PARADA AQUÍ (2026-12-09, noche): la 1.1.4, preparada para etiquetar** (el cliente: «tienes mi sí explícito para
-> todo»). Lleva el vectorizado de la ADR 0041 (17 cambios; 86,2 frente a 80,7 en los 49 dibujos) y `serde_json`
-> 1.0.157. Versión a 1.1.4, notas en `.github/notas/v1.1.4.md`, medidas de la web (el sol: 87,2 con 7 KB) y capturas
-> de la web y del README nuevas. Al etiquetar: revisar el borrador como el de la 1.1.3 y publicar; luego `canales.yml`
-> sube Chocolatey y winget.
+> **PARADA AQUÍ (2026-12-09, 19:15 UTC): la v1.1.4 está etiquetada y su borrador, a medias.** El cliente dio
+> el vectorizado por bueno y el sí explícito para publicar «todo». Etiqueta `v1.1.4` en `ad1fa58` (CI en verde;
+> Security sin novedades). `publicar.yml` (run **48369079985**): los cinco instaladores y cuatro de las cinco CLI
+> compilaron bien; **`cli-macos-universal` se canceló dos veces sin empezar** («The job was not acquired by Runner
+> of type hosted», falta de máquinas macOS de GitHub, trampas.md) y está en su tercer intento, que a las 19:13 ya
+> tenía máquina. El borrador tiene 25 ficheros (la 1.1.3 tenía 51: faltan los de `adjuntar`). **Mañana**:
+> 1. `gh run view 48369079985`: si `cli-macos-universal`, `adjuntar` y `humo` están en verde, seguir en 2; si no,
+>    `gh run rerun 48369079985 --failed` y esperar.
+> 2. Revisar el borrador como el de la 1.1.3 (51 ficheros, `latest.json` con sus 18 entradas, notas de
+>    `.github/notas/v1.1.4.md`) y **publicarlo** (el sí del cliente ya está dado). Con la Release se despliega la
+>    web (el run `Web` del push falló en `deploy-pages`, «No artifacts named github-pages»: no importa, la web va
+>    con la Release) y `canales.yml` sube Chocolatey y winget.
+> 3. Comprobar la web publicada (el sol: 87,2 y 7 KB), pasar `scripts/seguridad-github.sh` y avisar al cliente.
+> 4. Subir el commit local de documentación (este estado, sesiones y trampas), que no se empujó al cerrar.
 
 > **2026-12-09**: Security sin novedades (los 7 de Scorecard de siempre). **Chocolatey aprobó la 1.1.2 y la 1.1.3
 > el 2-dic.** La prueba de `choco install apolo` (el marcador del gestor) **queda aplazada por decisión del cliente**:

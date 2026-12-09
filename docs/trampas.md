@@ -802,3 +802,14 @@ colores), en paralelo, se lleva casi todo el tiempo. Sacarla del bucle dejó las
 un byte de la salida.
 
 **Cómo evitarlo**: en un experimento, la variable se lee una vez antes del bucle; en el código que se queda, constantes.
+
+## Un trabajo de macOS de `publicar.yml` se cancela solo a los 15 minutos, sin pasos
+
+`cli-macos-universal` acabó en `cancelled` sin ningún paso y sin registro: las anotaciones del trabajo
+(`gh api repos/webcafeina/Apolo/check-runs/<id>/annotations`) decían «The job was not acquired by Runner of type
+hosted even after multiple attempts» y «Due to capacity constraints, jobs targeting macOS arm64 runners may
+experience longer queue times». Es falta de máquinas macOS en GitHub, no un fallo nuestro, y githubstatus sigue en
+verde. Pasó dos veces seguidas con la v1.1.4; `gh run rerun <id> --failed` lo vuelve a poner en cola (con `adjuntar`
+y `humo`), y la tercera consiguió máquina. Mientras tanto el borrador se queda con la mitad de los ficheros: no se
+publica hasta que `adjuntar` acabe en verde. (2026-12-09)
+

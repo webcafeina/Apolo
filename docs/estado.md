@@ -1,8 +1,13 @@
 # Estado
 
-Última actualización: **2026-11-27**
+Última actualización: **2026-12-09**
 
 ## Dónde se paró, y por dónde se sigue
+
+> **2026-12-09**: Security sin novedades (los 7 de Scorecard de siempre). **Chocolatey aprobó la 1.1.2 y la 1.1.3
+> el 2-dic.** La prueba de `choco install apolo` (el marcador del gestor) **queda aplazada por decisión del cliente**:
+> su Windows tiene Apolo instalado con el instalador de la web; se hará si algún día lo instala con Chocolatey.
+> **winget**: el #491138 pasó toda la validación y espera moderador (New-Package) desde el 27-nov. Aldea, pendiente.
 
 > **PARADA AQUÍ (2026-11-27, 12:49 UTC): v1.1.3 PUBLICADA.** Borrador revisado: 50/50 sumas, 20 copias con
 > nombre fijo idénticas, `latest.json` con 18 plataformas y 18/18 firmas con URL de la v1.1.3, procedencia 52/52,

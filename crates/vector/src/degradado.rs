@@ -206,7 +206,7 @@ pub fn ajustar(im: &Rgba, pix: &[(u32, u32)]) -> Option<Relleno> {
     if e_l.min(mejor_rad) > 0.5 * e_plano {
         return None;
     }
-    if e_l <= mejor_rad {
+    let lineal = || {
         let (u0, u1) = u
             .iter()
             .fold((f64::MAX, f64::MIN), |(a, b), &x| (a.min(x), b.max(x)));
@@ -218,20 +218,24 @@ pub fn ajustar(im: &Rgba, pix: &[(u32, u32)]) -> Option<Relleno> {
             p2: (mx + d.0 * u1, my + d.1 * u1),
             paradas: paradas(&u, &col, &par_l, u0, u1, 0.0),
         })
-    } else {
-        let (centro, r, par, _) = rad?;
-        let (r0, r1) = r
-            .iter()
-            .fold((f64::MAX, f64::MIN), |(a, b), &x| (a.min(x), b.max(x)));
-        if r1 - r0 < 2.0 || r1 > 4.0 * (im.ancho.max(im.alto) as f64) {
-            return None;
-        }
-        Some(Relleno::Radial {
-            c: centro,
-            r: r1,
-            paradas: paradas(&r, &col, &par, r0, r1, r0 / r1),
-        })
+    };
+    if e_l <= mejor_rad {
+        return lineal();
     }
+    let (centro, r, par, _) = rad?;
+    let (r0, r1) = r
+        .iter()
+        .fold((f64::MAX, f64::MIN), |(a, b), &x| (a.min(x), b.max(x)));
+    // Un radial con el centro casi en el infinito es un lineal que gana por una milésima: se queda el lineal. Antes
+    // se descartaba el degradado entero, y la mitad de arriba de una letra salía plana.
+    if r1 - r0 < 2.0 || r1 > 4.0 * (im.ancho.max(im.alto) as f64) {
+        return lineal();
+    }
+    Some(Relleno::Radial {
+        c: centro,
+        r: r1,
+        paradas: paradas(&r, &col, &par, r0, r1, r0 / r1),
+    })
 }
 
 impl Relleno {

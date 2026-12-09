@@ -80,6 +80,10 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
     de cada recta solo su arranque: una recta larga con los dos extremos sobre el contorno no se apartaba de él en
     ningún punto que se mirase. Ahora cada recta va en cuatro trozos. En el banco, igual (85,02; Aldea, de 61,5 a
     62,3), pero con otras mezclas la «e» de marea salía rota y la nota caía de 83,6 a 63.
+13. **Un radial que no vale deja paso al lineal** (`degradado::ajustar`). En un degradado recto, el ajuste radial pone
+    el centro casi en el infinito y empata con el lineal; si ganaba por una milésima, se descartaba por radio absurdo
+    y con él el degradado entero, sin probar el lineal: la mitad de arriba de la «M» de marea salía plana. Marea, de
+    83,6 a 84,1; nada más cambia.
 
 ## Alternativas descartadas
 
@@ -138,14 +142,14 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
   | Con los ocho primeros cambios | 84,05 | 8 | 1,05 MB |
   | Con diez | 84,76 | 5 | 1,07 MB |
   | Con once | 85,01 | 4 | 1,06 MB |
-  | **Ahora** | **85,02** | **4** | 1,06 MB |
+  | **Ahora** | **85,03** | **4** | 1,06 MB |
 
   Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
   41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 80,6 (77,6),
-  marea de 72,1 a 83,6 (78,1). **Aldea, de 47,2 a 62,3** (Vectorizer.ai 55,5).
+  marea de 72,1 a 84,1 (78,1). **Aldea, de 47,2 a 62,3** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
   (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10; tras el 11, una: el icono de
-  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; el 12, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
+  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; el 12 y el 13, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros

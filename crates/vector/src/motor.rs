@@ -460,43 +460,6 @@ fn mediana(im: &Rgba, r: usize) -> Rgba {
     }
 }
 
-#[cfg(test)]
-mod pruebas {
-    use super::*;
-
-    #[test]
-    fn la_mediana_quita_el_grano_y_respeta_los_bordes() {
-        // Mitad negra y mitad blanca, con un píxel rojo suelto en la negra.
-        let (w, h) = (20u32, 10u32);
-        let mut px = Vec::new();
-        for y in 0..h {
-            for x in 0..w {
-                let c = if x < 10 { 0 } else { 255 };
-                if (x, y) == (4, 5) {
-                    px.extend([255, 0, 0, 255]);
-                } else {
-                    px.extend([c, c, c, 255]);
-                }
-            }
-        }
-        let m = mediana(&Rgba::nueva(w, h, px), 2);
-        assert_eq!(m.color(4, 5), [0, 0, 0], "el píxel suelto se va");
-        for y in 0..h {
-            assert_eq!(m.color(9, y), [0, 0, 0], "el borde se queda donde estaba");
-            assert_eq!(m.color(10, y), [255, 255, 255]);
-        }
-    }
-
-    #[test]
-    fn radio_segun_el_tamano() {
-        let im = |w, h| Rgba::nueva(w, h, vec![255; (w * h * 4) as usize]);
-        assert_eq!(radio_suavizado(&im(128, 128)), 0);
-        assert_eq!(radio_suavizado(&im(800, 600)), 1);
-        assert_eq!(radio_suavizado(&im(1280, 1104)), 2);
-        assert_eq!(radio_suavizado(&im(1414, 1414)), 2);
-    }
-}
-
 /// Un píxel es «del color de la capa» si ese color pone al menos esto de la mezcla.
 const PROPIO_MINIMO: f32 = 0.25;
 
@@ -545,5 +508,42 @@ fn sin_piezas_ajenas(cob: &mut [f32], m: &[subpixel::Mezcla], k: usize, w: usize
                 cob[i] = 0.0;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    #[test]
+    fn la_mediana_quita_el_grano_y_respeta_los_bordes() {
+        // Mitad negra y mitad blanca, con un píxel rojo suelto en la negra.
+        let (w, h) = (20u32, 10u32);
+        let mut px = Vec::new();
+        for y in 0..h {
+            for x in 0..w {
+                let c = if x < 10 { 0 } else { 255 };
+                if (x, y) == (4, 5) {
+                    px.extend([255, 0, 0, 255]);
+                } else {
+                    px.extend([c, c, c, 255]);
+                }
+            }
+        }
+        let m = mediana(&Rgba::nueva(w, h, px), 2);
+        assert_eq!(m.color(4, 5), [0, 0, 0], "el píxel suelto se va");
+        for y in 0..h {
+            assert_eq!(m.color(9, y), [0, 0, 0], "el borde se queda donde estaba");
+            assert_eq!(m.color(10, y), [255, 255, 255]);
+        }
+    }
+
+    #[test]
+    fn radio_segun_el_tamano() {
+        let im = |w, h| Rgba::nueva(w, h, vec![255; (w * h * 4) as usize]);
+        assert_eq!(radio_suavizado(&im(128, 128)), 0);
+        assert_eq!(radio_suavizado(&im(800, 600)), 1);
+        assert_eq!(radio_suavizado(&im(1280, 1104)), 2);
+        assert_eq!(radio_suavizado(&im(1414, 1414)), 2);
     }
 }

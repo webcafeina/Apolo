@@ -18,6 +18,10 @@ const ESQUINA: f64 = 20.0;
 const DESTACA: f64 = 4.0;
 /// Pasadas del suavizado de Taubin sobre el contorno (ADR 0038).
 const SUAVIZADO: usize = 5;
+/// Una recta de al menos esto manda en la junta con una curva: el extremo de la curva se lleva a ella.
+const RECTA_FIABLE: f64 = 20.0;
+/// …si está a menos de esto de la recta; si no, la junta es una esquina de verdad y se queda donde estaba.
+const PEGAR_A_RECTA: f64 = 0.5;
 
 /// Douglas-Peucker que devuelve índices (polilínea abierta de `i0` a `i1`, ambos incluidos).
 fn dp(p: &[P], i0: usize, i1: usize, tol: f64, out: &mut Vec<usize>) {
@@ -393,15 +397,29 @@ fn afilar(t: &mut Vec<Tramo>, recta: &mut Vec<bool>, cob: &dyn Fn(f64, f64) -> f
     }
     // 2. Juntas. Recta con recta: al cruce si está cerca, si no al punto medio. Con una curva o un lado
     // corto de por medio manda ese, que pasa por un punto real del contorno: solo se mueve la recta.
-    // (Mover el extremo de una curva arrastra su punto de control y desplaza la curva entera.)
+    // (Mover el extremo de una curva arrastra su punto de control y desplaza la curva entera.) Salvo con
+    // una recta larga, que está ajustada a cientos de puntos y es más fiable que el extremo de la curva:
+    // entonces el extremo se lleva a la recta. Si no, la recta se torcía hacia él; en el arcoíris de noto,
+    // la de abajo de la capa roja bajaba un cuarto de píxel en 260 px y asomaba bajo las otras bandas.
+    let sobre = |r: &Tramo, q: P| -> P {
+        let (a, b) = (r.ini(), r.fin());
+        if dist(a, b) < RECTA_FIABLE {
+            return q;
+        }
+        let d = norm(sub(b, a));
+        let x = add(a, mul(d, dot(sub(q, a), d)));
+        if dist(x, q) <= PEGAR_A_RECTA { x } else { q }
+    };
     let n = t.len();
     for i in 0..n {
         let j = (i + 1) % n;
         let (a1, b0) = (fin(&t[i]), ini(&t[j]));
-        let mut x = if !recta[i] {
+        let mut x = if !recta[i] && recta[j] {
+            sobre(&t[j], a1)
+        } else if !recta[i] {
             a1
         } else if !recta[j] {
-            b0
+            sobre(&t[i], b0)
         } else {
             mul(add(a1, b0), 0.5)
         };

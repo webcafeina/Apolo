@@ -11,8 +11,8 @@ pruebas en verde y su línea en [sesiones.md](sesiones.md).
 - **Vectorizar al nivel de Vectorizer.ai (ADR 0041, 2026-12-09)**: hecho en el motor y sin publicar; el cliente vio
   la galería y lo ve «bastante bien». El texto pequeño de Aldea, ~~áspero y con huecos~~
   macizo desde el punto 14 (aceptado por el cliente el 9-dic, con cuatro casos que bajan en nota sin defecto visible).
-  ~~El cohete de noto~~ (punto 15, 77,1 frente a 76,7). **Queda**: el arcoíris (−5,8) y la bici (−2,6); luego
-  recuperar librería, la pizza y el café de OpenMoji. Lo ya probado y descartado para el texto, en la ADR. El banco, con
+  ~~El cohete de noto~~ (punto 15, 77,1 frente a 76,7). ~~El arcoíris, la bici y el café de OpenMoji~~ (punto 16).
+  **Queda**: recuperar librería (−1,7) y la pizza (−1,7). Lo ya probado y descartado para el texto, en la ADR. El banco, con
   `laboratorio/vectorizar/salida-variantes/variantes.sh` y `comparar.py` (fuera de git).
 - **Para la próxima versión (decisión del cliente, 2026-12-09)**: `serde_json` 1.0.157 (RUSTSEC-2026-0649, 0650 y
   0659; la 0650 es un desbordamiento de pila con JSON no fiable), ya en `main` desde c2916ed. El cliente prefirió no

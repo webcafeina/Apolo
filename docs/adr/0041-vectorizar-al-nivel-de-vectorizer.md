@@ -103,6 +103,18 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
     Aldea sube a 74,2 y el icono baja 0,8 (69,2; Vectorizer.ai 29,8), sin hueco a la vista. Mirar si la capa tiene
     píxeles propios cerca antes de retirar daba exactamente lo mismo, y no se puso. **El cohete, de 68,1 a 77,1**
     (Vectorizer.ai 76,7); la sonrisa de noto, de 67,2 a 69,5.
+16. **La recta larga manda en la junta con una curva** (`poli::afilar`, `RECTA_FIABLE` 20 px y `PEGAR_A_RECTA`
+    0,5 px): hasta ahora, en la junta de una recta con una curva mandaba siempre el extremo de la curva y la recta
+    se torcía hacia él. Una recta larga está ajustada a cientos de puntos y es más fiable: el extremo de la curva se
+    lleva a ella si está a menos de medio píxel. En el arcoíris, la recta de abajo de la capa roja (260 px, que pasa
+    por debajo de todas las bandas) bajaba un cuarto de píxel hacia la esquina y pintaba una franja rosa bajo el
+    amarillo y el verde. **El arcoíris, de 82,1 a 87,3** (Vectorizer.ai 87,9); **la bici, de 84,5 a 87,1**, y el café
+    de OpenMoji, de 85,4 a 87,6: los dos pasan por encima. Con cualquier recta (sin el mínimo de 20 px) daba lo
+    mismo en la media pero torcía rectas cortas mal ajustadas (la puerta de la casa de Tabler, la luna de Turquía,
+    −1,6 y −1,9). Descartados: volver a ajustar las curvas con la tolerancia del polígono cuando no ahorran nodos
+    (el borde de fuera del arcoíris sale en rectas de 15 a 20 px, pero con curvas la nota baja en todos: 84,70),
+    poner horizontales y verticales las rectas casi alineadas (mezclado en las banderas) y reajustar la recta
+    quitando los puntos que más se apartan (nada). Lo peor que deja: la pluma, −0,7, sin nada que se vea.
 
 ## Alternativas descartadas
 
@@ -150,9 +162,9 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
   cambian el tiempo, ni el 11: medidos alternando con el código anterior, de 7,3 a 11,6 s por foto con y sin ellos,
   según la carga del servidor (otros proyectos con Chrome y Node; carga de 8 a 10 en 8 núcleos).
 - **Fotos**: de 10,8 a 19,1 de nota media, y de 19,7 a 28,0 MB.
-- Quedan **5 casos a más de un punto** de Vectorizer.ai: el arcoíris (−5,8), la bici (−2,6), el café de OpenMoji
-  (−1,9), librería (−1,8) y la pizza (−1,7). Los tres últimos entraron con el punto 14 y no tienen defecto que se
-  vea; el girasol salió (−0,7) y el cohete, con el 15, pasó por encima (+0,4). Con el 13 eran 4.
+- Quedan **2 casos a más de un punto** de Vectorizer.ai: librería (−1,7) y la pizza (−1,7), que entraron con el
+  punto 14 y no tienen defecto que se vea. El cohete pasó por encima con el 15; la bici y el café de OpenMoji, con
+  el 16, y el arcoíris se queda a medio punto (−0,5). Con el 13 eran 4.
 
 ## Verificación
 
@@ -168,14 +180,15 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
   | Con once | 85,01 | 4 | 1,06 MB |
   | Con trece | 85,03 | 4 | 1,06 MB |
   | Con catorce | 85,19 | 6 | 0,97 MB |
-  | **Ahora** | **85,43** | **5** | 1,00 MB |
+  | Con quince | 85,43 | 5 | 1,00 MB |
+  | **Ahora** | **85,74** | **2** | 1,00 MB |
 
   Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
   41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 80,6 (77,6),
   marea de 72,1 a 84,6 (78,1). **Aldea, de 47,2 a 74,2** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
   (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10; tras el 11, una: el icono de
-  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; del 12 al 15, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
+  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; del 12 al 16, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros

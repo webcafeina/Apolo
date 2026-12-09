@@ -73,8 +73,9 @@ fn junto_a_la_original_sin_pisar_y_sin_fondo() {
     );
     assert!(r1.datos["nota"].as_f64().unwrap() > 80.0, "{}", r1.texto);
     assert!(r1.texto.contains("SSIMULACRA 2"), "{}", r1.texto);
-    // Las capas van apiladas: la de abajo (el rojo, de más área) cubre también el cuadrado azul de encima.
-    assert_eq!(r1.datos["formas"], 3);
+    // Dos formas: el círculo rojo y el cuadrado azul. La capa de abajo ya no lleva debajo del cuadrado una copia
+    // escondida, porque no tiene ningún píxel rojo (ADR 0041, punto 17).
+    assert_eq!(r1.datos["formas"], 2);
     assert_eq!(r1.datos["colores"], 2);
 }
 

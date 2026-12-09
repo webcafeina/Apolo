@@ -10,12 +10,13 @@
 > **winget**: el #491138 pasó toda la validación y espera moderador (New-Package) desde el 27-nov. **`serde_json`
 > 1.0.157** por tres avisos nuevos, en `main` y para la próxima versión (decisión del cliente, `siguiente.md`). **Vectorizar al
 > nivel de Vectorizer.ai** (el cliente: «no solo mejorar el logo para Aldea»): **hecho en el motor, sin publicar** (ADR
-> 0041, trece cambios). En los 49 dibujos con referencia de Vectorizer.ai, **85,0 frente a 80,7** (el motor de la 1.1.3,
-> 73,9), con menos peso que ellos; 4 casos a más de un punto por debajo (antes 30), ninguno de texto: tarjeta 80,6,
-> marea 84,1 y librería 80,5, ya por encima. El cliente vio la galería (artefacto privado «Apolo frente a
-> Vectorizer.ai», con Aldea y las dos tarjetas a petición suya): «en general lo veo bastante bien». **Siguiente**: el
-> texto pequeño de Aldea, que gana en nota (62,3 frente a 55,5) pero sale áspero y con huecos: cada letra queda
-> repartida entre el gris del texto y el verde oscuro de la última «a». Luego el cohete (−8,7) y el arcoíris (−5,8).
+> 0041, catorce cambios). En los 49 dibujos con referencia de Vectorizer.ai, **85,2 frente a 80,7** (el motor de la 1.1.3,
+> 73,9), con menos peso que ellos (0,97 MB frente a 1,11). El cliente vio la galería (artefacto privado «Apolo frente
+> a Vectorizer.ai», con Aldea y las dos tarjetas a petición suya): «en general lo veo bastante bien». **El texto pequeño
+> de Aldea ya sale macizo** (punto 14, 73,0 frente a 55,5), a cambio de bajar la nota de cuatro casos sin defecto que se
+> vea; el cliente lo vio en la sección «Por decidir» de la galería y lo aceptó. Quedan 6 casos a más de un punto por
+> debajo: cohete (−8,6), arcoíris (−5,8), bici (−2,6), café de OpenMoji (−1,9), librería (−1,8) y pizza (−1,7).
+> **Siguiente**: el cohete y el arcoíris.
 
 > **PARADA AQUÍ (2026-11-27, 12:49 UTC): v1.1.3 PUBLICADA.** Borrador revisado: 50/50 sumas, 20 copias con
 > nombre fijo idénticas, `latest.json` con 18 plataformas y 18/18 firmas con URL de la v1.1.3, procedencia 52/52,

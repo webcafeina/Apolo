@@ -84,6 +84,17 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
     el centro casi en el infinito y empata con el lineal; si ganaba por una milésima, se descartaba por radio absurdo
     y con él el degradado entero, sin probar el lineal: la mitad de arriba de la «M» de marea salía plana. Marea, de
     83,6 a 84,1; nada más cambia.
+14. **El borde de una letra pequeña junto al fondo** (`subpixel::mezclas`): si el píxel queda explicado a más de 12,
+    hay fondo puro a 3 px o menos y el fondo con su mejor pareja de toda la paleta lo explica casi exacto (a 10 o
+    menos) y diez veces mejor en error cuadrático, se queda esa pareja. Solo con un fondo que tiene la mitad de los
+    píxeles planos o más. En Aldea, un gris (40, 41, 42) del centro de una letra salía como el verde oscuro de la «a»
+    grande, a 17, porque no había fondo plano a 2 px para hacer la pareja buena (blanco y tinta, a 1): cada letra
+    quedaba repartida entre dos colores, con huecos. Ahora sale maciza y de un color, como en el original y en
+    Vectorizer.ai. Aldea, de 62,3 a 73,0; marea a 84,6; la tarjeta a 81,2. **Baja la nota de cuatro sin defecto que
+    se vea**, salvo un punto rojo oscuro en el remate de una «a» de librería: librería 77,6 (−2,9), el café de
+    OpenMoji 85,4 (−2,0), la pizza 87,9 (−1,2) y el café tostado 83,6 (−1,4). En el café de OpenMoji solo cambian 4
+    píxeles de la mezcla, pero el ajuste de la curva negra se mueve en todo el contorno. **Lo aceptó el cliente** tras
+    verlo en la galería (sección «Por decidir»): «es aceptable, mételo ya».
 
 ## Alternativas descartadas
 
@@ -110,6 +121,10 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
     sonriente bajaba a 20 con los casi exactos (a 4) y el icono de Apolo −5,6 con los de siempre (a 12): dentro de un
     degradado casi todo es «puro» de algún color.
   - Solo el color de fondo como candidato si está pegado: la tarjeta a 80,7, pero marea −8 y Aldea −5,7.
+  - Para el punto 14, meter el fondo y su pareja como candidatos en vez de exigir que expliquen diez veces mejor:
+    Aldea a 72, pero la pizza −4,8 (pierde el filo claro de la masa) y librería −2,9, y en marea los píxeles puros del
+    degradado pasaban a mezcla y la «M» perdía el degradado. Solo en los píxeles sin ningún plano cerca, o solo si
+    la mezcla de antes no llevaba el fondo, o con la pareja entre los colores puros a 3 px: Aldea se queda en 59–61.
   - No tomar como plano un píxel lejos de su color de la paleta, y meter los colores sin píxeles puros (la tinta de un
     texto que nunca llega a pura) en la búsqueda: nada, o peor.
   - Un desvío de 1,5 px o para formas de cualquier tamaño: la moneda −4,4 y Turquía −2,7, que tienen formas grandes y
@@ -120,15 +135,16 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
 
 ## Consecuencias
 
-- **Peso**: los 49 dibujos pesan 1,06 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
+- **Peso**: los 49 dibujos pesan 0,97 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
   la ventaja: la nota cuesta bytes.
 - **Tiempo**: ilustraciones de 0,3 a 0,6 s de media (1,0 como mucho), logotipos de 0,5 a 0,6 s (1,7 como mucho),
   fotos de 2,3 a unos 7 s (8,6 como mucho). Dentro de los objetivos del hito 2 (2 s y 10 s). Los puntos 9 y 10 no
   cambian el tiempo, ni el 11: medidos alternando con el código anterior, de 7,3 a 11,6 s por foto con y sin ellos,
   según la carga del servidor (otros proyectos con Chrome y Node; carga de 8 a 10 en 8 núcleos).
 - **Fotos**: de 10,8 a 19,1 de nota media, y de 19,7 a 28,0 MB.
-- Quedan **4 casos a más de un punto** de Vectorizer.ai, ninguno de texto: el cohete de noto (−8,7), el arcoíris
-  (−5,8), la bici (−2,6) y el girasol (−1,3). Y Aldea, que gana en nota pero no a la vista (abajo).
+- Quedan **6 casos a más de un punto** de Vectorizer.ai: el cohete de noto (−8,6), el arcoíris (−5,8), la bici
+  (−2,6), el café de OpenMoji (−1,9), librería (−1,8) y la pizza (−1,7). Los tres últimos entraron con el punto 14 y
+  no tienen defecto que se vea; el girasol salió (−0,7). Con el 13 eran 4.
 
 ## Verificación
 
@@ -142,19 +158,21 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
   | Con los ocho primeros cambios | 84,05 | 8 | 1,05 MB |
   | Con diez | 84,76 | 5 | 1,07 MB |
   | Con once | 85,01 | 4 | 1,06 MB |
-  | **Ahora** | **85,03** | **4** | 1,06 MB |
+  | Con trece | 85,03 | 4 | 1,06 MB |
+  | **Ahora** | **85,19** | **6** | 0,97 MB |
 
   Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
   41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 80,6 (77,6),
-  marea de 72,1 a 84,1 (78,1). **Aldea, de 47,2 a 62,3** (Vectorizer.ai 55,5).
+  marea de 72,1 a 84,6 (78,1). **Aldea, de 47,2 a 73,0** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
   (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10; tras el 11, una: el icono de
-  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; el 12 y el 13, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
+  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; el 12, el 13 y el 14, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros
   cambios): «en general lo veo bastante bien».
-- **No comprobado, o peor de lo que dice la nota**: en Aldea, las letras grandes con degradado salen mejor que en
-  Vectorizer.ai (que las pasa a bandas), pero **el texto pequeño sale con el borde áspero** y el suyo, limpio: la nota
-  gana y el ojo no. Y la nota es SSIMULACRA 2, que castiga mucho los artefactos
+- **Aldea, mirado a la vista**: las letras grandes con degradado salen mejor que en Vectorizer.ai (que las pasa a
+  bandas) y, desde el punto 14, el texto pequeño sale macizo como el suyo; antes, áspero y con huecos.
+- **No comprobado, o peor de lo que dice la nota**: los cuatro casos que baja el punto 14 se miraron en lupa y no se
+  ve el defecto salvo en librería; la nota es SSIMULACRA 2, que castiga mucho los artefactos
   pequeños (73 píxeles costaban 9 puntos en la cara sonriente): hay que mirar las imágenes, no solo la media.

@@ -104,6 +104,11 @@ pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
             (dist2(pal[k as usize], c) <= PURO * PURO).then_some(k)
         })
         .collect();
+    // El fondo solo cuenta para el punto de abajo si de verdad lo es: la mitad de los píxeles planos, o más.
+    let fondo_claro = fondo.filter(|&f| {
+        let total = plano.iter().flatten().count();
+        2 * plano.iter().filter(|k| **k == Some(f)).count() >= total
+    });
     // El color de la paleta más parecido a cada píxel.
     let mut out = Vec::with_capacity((w * h) as usize);
     for y in 0..h {
@@ -220,6 +225,38 @@ pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
                     mejor = otro.1;
                 }
             }
+            // El borde de una letra pequeña junto al fondo: un gris (40, 41, 42) del texto de Aldea salía como el
+            // verde oscuro de la «a» grande, a 17, porque no había fondo plano a 2 px para hacer la pareja buena
+            // (fondo y tinta, a 1). Si hay fondo puro a 3 px y el fondo con su mejor pareja de toda la paleta lo
+            // explica casi exacto y diez veces mejor, se queda esa.
+            if let Some(f) = fondo_claro {
+                let ahora = elegir(&pal, &[mejor.a, mejor.b], c).1;
+                let r = CERCA_FONDO;
+                if ahora > MAL_SIN_FONDO * MAL_SIN_FONDO
+                    && (-r..=r).any(|dy| {
+                        (-r..=r).any(|dx| {
+                            let (nx, ny) = (x + dx, y + dy);
+                            nx >= 0
+                                && ny >= 0
+                                && nx < w
+                                && ny < h
+                                && puro[(ny * w + nx) as usize] == Some(f)
+                        })
+                    })
+                {
+                    let mut par = (f32::MAX, f);
+                    for k in 0..pal.len() as u16 {
+                        let e = elegir(&pal, &[f, k], c).1;
+                        if e < par.0 {
+                            par = (e, k);
+                        }
+                    }
+                    let (m, e) = elegir(&pal, &[f, par.1], c);
+                    if e <= EXACTO * EXACTO && e < MEJORA_FONDO * ahora {
+                        mejor = m;
+                    }
+                }
+            }
             out.push(mejor);
         }
     }
@@ -272,6 +309,12 @@ const PURO: f32 = 12.0;
 const EXACTO: f32 = 10.0;
 /// Error a partir del cual un píxel busca su par entre todos los colores de la paleta.
 const MUY_MAL: f32 = 90.0;
+/// Hasta dónde (px) se mira si hay fondo puro para explicar un píxel como fondo y otro color.
+const CERCA_FONDO: i64 = 3;
+/// Error a partir del cual un píxel junto al fondo prueba la pareja del fondo con toda la paleta.
+const MAL_SIN_FONDO: f32 = 12.0;
+/// Cuánto mejor (en error cuadrático) tiene que explicarlo esa pareja para quedarse.
+const MEJORA_FONDO: f32 = 0.1;
 
 /// Una segunda pasada sobre los píxeles mal explicados, ya decididos los degradados: se prueba también con el
 /// color de cada vecino que es muestra pura de un color plano de la paleta (a menos de 12), aunque no sea plano

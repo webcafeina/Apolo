@@ -8,11 +8,10 @@ pruebas en verde y su línea en [sesiones.md](sesiones.md).
 
 ## Alta
 
-- **Vectorizar al nivel de Vectorizer.ai (ADR 0041, 2026-12-09)**: hecho en el motor y sin publicar. **Queda**: que el
-  cliente mire la galería y diga qué ve peor; los 7 casos a más de un punto (el cohete de noto, la librería, el
-  arcoíris, el icono plano de Apolo, la bici, Canadá a 128 px y el girasol); el peso (un 10 % por encima de
-  Vectorizer.ai); y que el cliente pase `texto-marea` y `texto-tarjeta` por Vectorizer.ai, que faltaron. El banco,
-  con `laboratorio/vectorizar/salida-variantes/variantes.sh` y `comparar.py` (fuera de git).
+- **Vectorizar al nivel de Vectorizer.ai (ADR 0041, 2026-12-09)**: hecho en el motor y sin publicar; el cliente vio
+  la galería y lo ve «bastante bien». **Queda**: el borde áspero del texto pequeño (Aldea; tarjeta −15,6, marea −8,2,
+  librería −7,5), el cohete de noto (−8,7) y el arcoíris (−5,8). El banco, con
+  `laboratorio/vectorizar/salida-variantes/variantes.sh` y `comparar.py` (fuera de git).
 - **Para la próxima versión (decisión del cliente, 2026-12-09)**: `serde_json` 1.0.157 (RUSTSEC-2026-0649, 0650 y
   0659; la 0650 es un desbordamiento de pila con JSON no fiable), ya en `main` desde c2916ed. El cliente prefirió no
   sacar una 1.1.4 solo con esto y que vaya con las mejoras de vectorizar; **que salga en sus notas**.

@@ -52,6 +52,9 @@ pub struct Mezcla {
     pub t: f32,
 }
 
+/// Hasta dónde (en píxeles) se busca un color que explique un píxel mal explicado en la primera pasada.
+const RADIO_CERCA: i64 = 8;
+
 pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
     let (w, h) = (im.ancho as i64, im.alto as i64);
     let pal: Vec<[f32; 3]> = paleta.iter().map(|c| f3(*c)).collect();
@@ -81,6 +84,26 @@ pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
             }
         }
     }
+    // El fondo: el color con más píxeles planos.
+    let fondo: Option<u16> = {
+        let mut c = vec![0usize; pal.len()];
+        for k in plano.iter().flatten() {
+            c[*k as usize] += 1;
+        }
+        (0..pal.len()).max_by_key(|&k| c[k]).map(|k| k as u16)
+    };
+    // Píxeles que son su color de la paleta (a menos de `PURO`), aunque no sean planos.
+    let puro: Vec<Option<u16>> = (0..h)
+        .flat_map(|y| (0..w).map(move |x| (x, y)))
+        .map(|(x, y)| {
+            if im.alfa((y * w + x) as usize) < 255 {
+                return None;
+            }
+            let c = f3(im.color(x as u32, y as u32));
+            let k = cercano(c);
+            (dist2(pal[k as usize], c) <= PURO * PURO).then_some(k)
+        })
+        .collect();
     // El color de la paleta más parecido a cada píxel.
     let mut out = Vec::with_capacity((w * h) as usize);
     for y in 0..h {
@@ -113,7 +136,46 @@ pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
                 cand.push(propio);
             }
             // El par (o el color solo) que mejor explica el píxel como mezcla.
-            let (mejor, _) = elegir(&pal, &cand, c);
+            let (mut mejor, err) = elegir(&pal, &cand, c);
+            // Mal explicado con lo de alrededor: el par con cualquier color de la paleta que lo explica casi
+            // exacto. Dentro de un texto gris pequeño no hay fondo blanco plano a dos píxeles, el gris salía como
+            // azul marino puro (a 70) y hacía del azul marino un degradado falso.
+            // No si es fondo puro: son restos claros alrededor de una figura, y moverlos cambiaba el orden de
+            // las capas (un halo en el brillo de los ojos de la cara sonriente).
+            if err > MAL_EXPLICADO * MAL_EXPLICADO
+                && !(mejor.a == mejor.b && Some(mejor.a) == fondo)
+            {
+                let n = cand.len();
+                let mut otro = (f32::MAX, mejor);
+                // Solo con colores que estén cerca de verdad (algún píxel suyo, puro, a `RADIO_CERCA`): con toda la
+                // paleta siempre hay un par que «explica» cualquier cosa.
+                let mut cerca: Vec<u16> = Vec::new();
+                for dy in -RADIO_CERCA..=RADIO_CERCA {
+                    for dx in -RADIO_CERCA..=RADIO_CERCA {
+                        let (nx, ny) = (x + dx, y + dy);
+                        if nx >= 0
+                            && ny >= 0
+                            && nx < w
+                            && ny < h
+                            && let Some(k) = puro[(ny * w + nx) as usize]
+                            && !cerca.contains(&k)
+                        {
+                            cerca.push(k);
+                        }
+                    }
+                }
+                for &kb in &cerca {
+                    for &ka in &cand[..n] {
+                        let (m, e) = elegir(&pal, &[ka, kb], c);
+                        if e < otro.0 {
+                            otro = (e, m);
+                        }
+                    }
+                }
+                if otro.0 <= EXACTO * EXACTO && otro.0 < 0.5 * err {
+                    mejor = otro.1;
+                }
+            }
             out.push(mejor);
         }
     }

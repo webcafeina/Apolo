@@ -461,8 +461,9 @@ const RETRAER: f32 = 0.8;
 /// de curvas de las dos capas no coincide y asoma un filo de la de abajo (el contorno negro alrededor del
 /// humo gris de una taza). Se queda en los píxeles que son del todo de un color de encima.
 ///
-/// Solo entre colores planos (`plano`): un degradado no tiene un borde de color fijo, y retraer debajo de él
-/// abría huecos (Aldea, el icono de Apolo).
+/// Vale también cuando la capa es un degradado (el de la ventana del cohete, que quedaba debajo de casi todo y
+/// asomaba como una línea oscura en cada borde de la llama), y cuando el de encima es un degradado y la capa es
+/// plana. Solo entre dos degradados no se retira.
 ///
 /// Y solo si el color propio no está entre los dos de la mezcla: en un degradado cortado en bandas, un píxel
 /// sale como mezcla de dos bandas que no son vecinas, y la de en medio no se puede retirar de ahí.
@@ -510,9 +511,8 @@ pub fn cobertura_retraida(
             let encima = if da { a } else { b };
             if da != db
                 && encima != propio
-                && plano[encima]
-                && plano[propio]
-                && !entre(propio, a, b)
+                && propio < pal.len()
+                && ((plano[encima] && !entre(propio, a, b)) || (!plano[encima] && plano[propio]))
                 && en_borde(i)
             {
                 // Borde entre un color de encima y lo de fuera.

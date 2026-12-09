@@ -95,6 +95,14 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
     OpenMoji 85,4 (−2,0), la pizza 87,9 (−1,2) y el café tostado 83,6 (−1,4). En el café de OpenMoji solo cambian 4
     píxeles de la mezcla, pero el ajuste de la curva negra se mueve en todo el contorno. **Lo aceptó el cliente** tras
     verlo en la galería (sección «Por decidir»): «es aceptable, mételo ya».
+15. **Retirar también con degradados** (`subpixel::cobertura_retraida`, el punto 4): la capa de debajo se retira en
+    el borde de la de encima con lo de fuera aunque la capa sea un degradado, y aunque lo sea la de encima si la capa
+    es plana; solo entre dos degradados no. En el cohete, el degradado de la ventana quedaba debajo de casi todo y su
+    gris oscuro asomaba como una línea en cada borde de la llama, y el rojo oscuro y el gris, en el borde de fuera.
+    Se excluyeron en su día porque retirar bajo un degradado abría huecos en Aldea y en el icono de Apolo; hoy no:
+    Aldea sube a 74,2 y el icono baja 0,8 (69,2; Vectorizer.ai 29,8), sin hueco a la vista. Mirar si la capa tiene
+    píxeles propios cerca antes de retirar daba exactamente lo mismo, y no se puso. **El cohete, de 68,1 a 77,1**
+    (Vectorizer.ai 76,7); la sonrisa de noto, de 67,2 a 69,5.
 
 ## Alternativas descartadas
 
@@ -135,16 +143,16 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
 
 ## Consecuencias
 
-- **Peso**: los 49 dibujos pesan 0,97 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
+- **Peso**: los 49 dibujos pesan 1,00 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
   la ventaja: la nota cuesta bytes.
 - **Tiempo**: ilustraciones de 0,3 a 0,6 s de media (1,0 como mucho), logotipos de 0,5 a 0,6 s (1,7 como mucho),
   fotos de 2,3 a unos 7 s (8,6 como mucho). Dentro de los objetivos del hito 2 (2 s y 10 s). Los puntos 9 y 10 no
   cambian el tiempo, ni el 11: medidos alternando con el código anterior, de 7,3 a 11,6 s por foto con y sin ellos,
   según la carga del servidor (otros proyectos con Chrome y Node; carga de 8 a 10 en 8 núcleos).
 - **Fotos**: de 10,8 a 19,1 de nota media, y de 19,7 a 28,0 MB.
-- Quedan **6 casos a más de un punto** de Vectorizer.ai: el cohete de noto (−8,6), el arcoíris (−5,8), la bici
-  (−2,6), el café de OpenMoji (−1,9), librería (−1,8) y la pizza (−1,7). Los tres últimos entraron con el punto 14 y
-  no tienen defecto que se vea; el girasol salió (−0,7). Con el 13 eran 4.
+- Quedan **5 casos a más de un punto** de Vectorizer.ai: el arcoíris (−5,8), la bici (−2,6), el café de OpenMoji
+  (−1,9), librería (−1,8) y la pizza (−1,7). Los tres últimos entraron con el punto 14 y no tienen defecto que se
+  vea; el girasol salió (−0,7) y el cohete, con el 15, pasó por encima (+0,4). Con el 13 eran 4.
 
 ## Verificación
 
@@ -159,14 +167,15 @@ Once cambios en `crates/vector`, cada uno medido en el banco entero:
   | Con diez | 84,76 | 5 | 1,07 MB |
   | Con once | 85,01 | 4 | 1,06 MB |
   | Con trece | 85,03 | 4 | 1,06 MB |
-  | **Ahora** | **85,19** | **6** | 0,97 MB |
+  | Con catorce | 85,19 | 6 | 0,97 MB |
+  | **Ahora** | **85,43** | **5** | 1,00 MB |
 
   Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
   41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 80,6 (77,6),
-  marea de 72,1 a 84,6 (78,1). **Aldea, de 47,2 a 73,0** (Vectorizer.ai 55,5).
+  marea de 72,1 a 84,6 (78,1). **Aldea, de 47,2 a 74,2** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
   (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10; tras el 11, una: el icono de
-  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; el 12, el 13 y el 14, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
+  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos; del 12 al 15, sin ninguna), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros

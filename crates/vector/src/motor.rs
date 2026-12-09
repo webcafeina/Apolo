@@ -1,6 +1,6 @@
 //! El motor: de la imagen al [`Documento`].
 
-use crate::geometria::{P, area, area_forma};
+use crate::geometria::{P, area, area_forma, desvio, puntos_forma, se_cruza};
 use crate::imagen::Rgba;
 use crate::modelo::{Capa, Documento, Forma, Relleno, Tramo};
 use crate::{degradado, paleta, pixelart, poli, subpixel};
@@ -254,6 +254,10 @@ pub fn vectorizar(im: &Rgba, o: &OpcionesVector) -> Result<Documento, String> {
 /// Las tolerancias según el detalle: 75 son las del banco; cada 25 por encima, la mitad; por debajo, el doble.
 /// Cada píxel se parte en 4×4 para trazar el contorno conservando su tinta (`subpixel::contornos_conservando`).
 const SUBPIXELES: usize = 4;
+/// Por debajo de esta área (px²), una forma ajustada se compara punto a punto con su contorno.
+const PEQUENA: f64 = 3000.0;
+/// Lo más que puede alejarse (px) una forma pequeña ajustada de su contorno.
+const DESVIO: f64 = 2.0;
 
 fn factor_detalle(detalle: u8) -> f64 {
     2f64.powf((75.0 - detalle.min(100) as f64) / 25.0)
@@ -318,8 +322,15 @@ fn pintar(
                         // forma muy distinta: un triángulo de quince píxeles donde había un hilo. Si el área no se
                         // parece, el polígono simplificado.
                         let (a0, a1) = (area(&lazo).abs(), area_forma(&f));
-                        if (a1 - a0).abs() > (0.5 * a0).max(6.0) {
-                            let p = subpixel::simplificar(&lazo, tol_poli);
+                        // En una forma pequeña (una letra), el ajuste que se aleja del contorno más de 2 px o que se
+                        // corta a sí mismo (la R de un texto de 10 px, con la panza rellena y un pico) tampoco vale.
+                        let mala = !foto && a0 < PEQUENA && {
+                            let p = puntos_forma(&f);
+                            desvio(&p, &lazo) > DESVIO || (se_cruza(&p) && !se_cruza(&lazo))
+                        };
+                        if mala || (a1 - a0).abs() > (0.5 * a0).max(6.0) {
+                            // Con la mitad de tolerancia: con la de siempre, las letras salían toscas.
+                            let p = subpixel::simplificar(&lazo, 0.5 * tol_poli);
                             return (p.len() >= 3).then(|| {
                                 Forma::Tramos(
                                     (0..p.len())

@@ -176,6 +176,41 @@ pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
                     mejor = otro.1;
                 }
             }
+            // En el borde de una letra pequeña, entre los dos colores puros que tiene pegados (el blanco del fondo y
+            // la tinta), sin ningún píxel plano cerca: el único candidato era el color más parecido (el turquesa
+            // del degradado de otras letras, a 110 de un gris) y salían puntos de color dentro del texto.
+            let err_ahora = elegir(&pal, &[mejor.a, mejor.b], c).1;
+            if err_ahora > MAL_EXPLICADO * MAL_EXPLICADO
+                && !(mejor.a == mejor.b && Some(mejor.a) == fondo)
+            {
+                let mut pegados: Vec<u16> = Vec::new();
+                for dy in -1..=1 {
+                    for dx in -1..=1 {
+                        let (nx, ny) = (x + dx, y + dy);
+                        if nx >= 0
+                            && ny >= 0
+                            && nx < w
+                            && ny < h
+                            && let Some(k) = puro[(ny * w + nx) as usize]
+                            && !pegados.contains(&k)
+                        {
+                            pegados.push(k);
+                        }
+                    }
+                }
+                let mut otro = (f32::MAX, mejor);
+                for (j, &kb) in pegados.iter().enumerate() {
+                    for &ka in &pegados[..j] {
+                        let (m, e) = elegir(&pal, &[ka, kb], c);
+                        if e < otro.0 {
+                            otro = (e, m);
+                        }
+                    }
+                }
+                if otro.0 <= EXACTO * EXACTO && otro.0 < 0.5 * err_ahora {
+                    mejor = otro.1;
+                }
+            }
             out.push(mejor);
         }
     }

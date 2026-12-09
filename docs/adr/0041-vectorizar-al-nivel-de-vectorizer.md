@@ -23,7 +23,7 @@ punto por debajo. Lo que fallaba, mirado imagen a imagen:
 
 ## Decisión
 
-Ocho cambios en `crates/vector`, cada uno medido en el banco entero:
+Diez cambios en `crates/vector`, cada uno medido en el banco entero:
 
 1. **Colores de los trazos finos** (`paleta::trazos_finos`): píxeles que ninguna mezcla de los colores de alrededor
    explica (error de más de 20), que son el pico de su zona y **finos** (el fondo a uno o dos píxeles por los dos
@@ -57,6 +57,16 @@ Ocho cambios en `crates/vector`, cada uno medido en el banco entero:
    porque no toca los colores de un degradado. De 20,7 a 62,1. Con los píxeles de fondo puro (los restos claros
    alrededor de una figura) cambiaba el orden de las capas: la cara sonriente bajaba de 74,6 a 67 con un halo en el
    brillo de los ojos, y así se queda en 67,2 (Vectorizer.ai, 49,2), casi igual a la vista.
+9. **El par de los dos colores puros pegados al píxel** (a 1 px), si lo explica casi exacto y el píxel estaba mal
+   explicado. En el borde de una letra pequeña sin ningún píxel plano cerca, el único candidato era el color más
+   parecido: en `texto-marea`, el turquesa del degradado de las letras grandes, a 110 de un gris del subtítulo, y salían
+   puntos turquesa dentro de las letras. Marea, de 69,9 a 76,2.
+10. **Una forma pequeña ajustada se compara con su contorno** (`motor::pintar`, menos de 3.000 px²): si algún punto se
+    aleja más de 2 px o si se corta a sí misma cuando el contorno no, se usa el polígono, y ese polígono con la mitad
+    de tolerancia que antes. La R de un texto de 10 px salía con la panza rellena y un pico: el ajuste unía bien los
+    vértices pero en otro orden, y como cada vértice caía sobre el contorno y el área se compensaba a medias (30,7 frente
+    a 52,1), ni la comprobación del área del punto 6 ni la distancia lo veían. Librería, de 71,8 a 80,5; marea, a 83,3;
+    Canadá a 128 px, de 89,9 a 93,5. Las fotos no pasan por aquí: no se nota y tienen miles de formas pequeñas.
 
 ## Alternativas descartadas
 
@@ -73,17 +83,32 @@ Ocho cambios en `crates/vector`, cada uno medido en el banco entero:
   bajaba de 75 a 4. Con la exigencia (punto 8) sí; probado también solo para píxeles explicados con un color puro
   (peor: el Apolo plano −5,8) y sin límite de distancia (peor: Sudáfrica −3,4).
 - **Contar siempre el contacto entre colores planos** como borde compartido: el león −8,6, la cara sonriente −15.
+- **Para el texto pequeño**, todo medido con el punto 9 y el 10 (2026-12-09):
+  - Bajar el umbral de «mal explicado» de 25 a 12 o 18 para todos los píxeles: marea +5,5, pero café −12 (un borrón en
+    una R) y el icono de Apolo −4,5.
+  - Todos los pares entre los colores a 8 px: Aldea −10, marea −8 (rompe el borde de las letras con degradado, que
+    nunca coincide exacto con un color plano y siempre encuentra un par que «lo explica»). Con los dos colores a 2 px
+    en vez de a 1: Aldea de 62 a 43. Uno pegado y otro a 4 u 8 px: marea a 62.
+  - Los vecinos puros (no solo los planos) como candidatos: la tarjeta de 64,7 a 80,9 y marea a 84, pero la cara
+    sonriente bajaba a 20 con los casi exactos (a 4) y el icono de Apolo −5,6 con los de siempre (a 12): dentro de un
+    degradado casi todo es «puro» de algún color.
+  - Solo el color de fondo como candidato si está pegado: la tarjeta a 80,7, pero marea −8 y Aldea −5,7.
+  - No tomar como plano un píxel lejos de su color de la paleta, y meter los colores sin píxeles puros (la tinta de un
+    texto que nunca llega a pura) en la búsqueda: nada, o peor.
+  - Un desvío de 1,5 px o para formas de cualquier tamaño: la moneda −4,4 y Turquía −2,7, que tienen formas grandes y
+    suaves.
 
 ## Consecuencias
 
-- **Peso**: los 49 dibujos pesan 1,05 MB (Vectorizer.ai, 1,11; antes, 0,57); sin las dos tarjetas, un 10 % más que
-  Vectorizer.ai. Bajar el detalle hasta su peso quitaba la ventaja: la nota cuesta bytes.
+- **Peso**: los 49 dibujos pesan 1,07 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
+  la ventaja: la nota cuesta bytes.
 - **Tiempo**: ilustraciones de 0,3 a 0,6 s de media (1,0 como mucho), logotipos de 0,5 a 0,6 s (1,7 como mucho),
-  fotos de 2,3 a unos 7 s (8,6 como mucho). Dentro de los objetivos del hito 2 (2 s y 10 s).
+  fotos de 2,3 a unos 7 s (8,6 como mucho). Dentro de los objetivos del hito 2 (2 s y 10 s). Los puntos 9 y 10 no
+  cambian el tiempo: medidos alternando con el código anterior, 7,5 a 9,2 s por foto en los dos, según la carga del
+  servidor.
 - **Fotos**: de 10,8 a 19,1 de nota media, y de 19,7 a 28,0 MB.
-- Quedan **8 casos a más de un punto** de Vectorizer.ai: la tarjeta (−15,6), el cohete de noto (−8,7), marea (−8,2;
-  y 2,2 por debajo de la 1.1.3), la librería (−7,5), el arcoíris (−5,8), la bici (−2,6), Canadá a 128 px y el girasol
-  (−1,3).
+- Quedan **5 casos a más de un punto** de Vectorizer.ai: la tarjeta (−9,3), el cohete de noto (−8,7), el arcoíris
+  (−5,8), la bici (−2,6) y el girasol (−1,3). Y Aldea, que gana en nota pero no a la vista (abajo).
 
 ## Verificación
 
@@ -94,13 +119,14 @@ Ocho cambios en `crates/vector`, cada uno medido en el banco entero:
   |---|---|---|---|
   | Vectorizer.ai | 80,65 | — | 1,11 MB |
   | Motor de la 1.1.3 | 73,86 | 30 | 0,57 MB |
-  | **Ahora** | **84,05** | **8** | 1,05 MB |
+  | Con los ocho primeros cambios | 84,05 | 8 | 1,05 MB |
+  | **Ahora** | **84,76** | **5** | 1,07 MB |
 
-  Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 83,3 (Vectorizer.ai 65,9), hoja de
-  41,7 a 79,3 (75,6), aurora de 60,6 a 77,6 (64,4), librería de 2,1 a 71,8 (79,3), tarjeta de 12,1 a 62,1 (77,6),
-  marea de 72,1 a 69,9 (78,1). **Aldea, de 47,2 a 61,8** (Vectorizer.ai 55,5).
+  Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
+  41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 68,4 (77,6),
+  marea de 72,1 a 83,3 (78,1). **Aldea, de 47,2 a 62,0** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
-  (cero diferencias en nota y bytes en los 62 casos), y quitar las variables de los bucles no cambió nada más que el
+  (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros

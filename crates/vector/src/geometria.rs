@@ -39,11 +39,31 @@ pub fn area(p: &[P]) -> f64 {
 
 /// Área (sin signo) de una forma ajustada: las cúbicas, muestreadas en ocho puntos.
 pub fn area_forma(f: &crate::modelo::Forma) -> f64 {
-    use crate::modelo::{Forma, Tramo};
+    use crate::modelo::Forma;
     match f {
         Forma::Circulo { r, .. } => std::f64::consts::PI * r * r,
         Forma::Elipse { rx, ry, .. } => std::f64::consts::PI * rx * ry,
-        Forma::Tramos(t) => {
+        Forma::Tramos(_) => area(&puntos_forma(f)).abs(),
+    }
+}
+
+/// El contorno de una forma como polígono: cada cúbica en 8 tramos; el círculo y la elipse, en 32.
+pub fn puntos_forma(f: &crate::modelo::Forma) -> Vec<P> {
+    use crate::modelo::{Forma, Tramo};
+    let vuelta = |c: P, rx: f64, ry: f64, ang: f64| -> Vec<P> {
+        let (s, co) = ang.sin_cos();
+        (0..32)
+            .map(|k| {
+                let a = k as f64 / 32.0 * std::f64::consts::TAU;
+                let (x, y) = (rx * a.cos(), ry * a.sin());
+                (c.0 + x * co - y * s, c.1 + x * s + y * co)
+            })
+            .collect()
+    };
+    match *f {
+        Forma::Circulo { c, r } => vuelta(c, r, r, 0.0),
+        Forma::Elipse { c, rx, ry, ang } => vuelta(c, rx, ry, ang),
+        Forma::Tramos(ref t) => {
             let mut p = Vec::new();
             for s in t {
                 match *s {
@@ -61,9 +81,58 @@ pub fn area_forma(f: &crate::modelo::Forma) -> f64 {
                     }
                 }
             }
-            area(&p).abs()
+            p
         }
     }
+}
+
+/// Si el polígono cerrado `p` se corta a sí mismo (dos lados no contiguos que se cruzan).
+pub fn se_cruza(p: &[P]) -> bool {
+    let n = p.len();
+    if n < 4 {
+        return false;
+    }
+    let cruzan = |a: P, b: P, c: P, d: P| {
+        let o = |p: P, q: P, r: P| (q.0 - p.0) * (r.1 - p.1) - (q.1 - p.1) * (r.0 - p.0);
+        let (d1, d2, d3, d4) = (o(c, d, a), o(c, d, b), o(a, b, c), o(a, b, d));
+        d1 * d2 < 0.0 && d3 * d4 < 0.0
+    };
+    for i in 0..n {
+        let (a, b) = (p[i], p[(i + 1) % n]);
+        for j in i + 2..n {
+            if (j + 1) % n == i {
+                continue;
+            }
+            if cruzan(a, b, p[j], p[(j + 1) % n]) {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Lo más que se aleja un punto de `p` del polígono cerrado `lazo`.
+pub fn desvio(p: &[P], lazo: &[P]) -> f64 {
+    let n = lazo.len();
+    p.iter()
+        .map(|&q| {
+            (0..n)
+                .map(|i| {
+                    let (a, b) = (lazo[i], lazo[(i + 1) % n]);
+                    let ab = sub(b, a);
+                    let l2 = ab.0 * ab.0 + ab.1 * ab.1;
+                    let t = if l2 > 0.0 {
+                        (((q.0 - a.0) * ab.0 + (q.1 - a.1) * ab.1) / l2).clamp(0.0, 1.0)
+                    } else {
+                        0.0
+                    };
+                    let r = add(a, mul(ab, t));
+                    (q.0 - r.0).powi(2) + (q.1 - r.1).powi(2)
+                })
+                .fold(f64::MAX, f64::min)
+        })
+        .fold(0.0, f64::max)
+        .sqrt()
 }
 
 /// Cruce de las rectas a0→a1 y b0→b1 (infinitas).

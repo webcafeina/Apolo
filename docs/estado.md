@@ -15,7 +15,8 @@
 > a Vectorizer.ai», con Aldea y las dos tarjetas a petición suya): «en general lo veo bastante bien». **El texto pequeño
 > de Aldea ya sale macizo** (punto 14, aceptado por el cliente) y **el cohete ya gana** (punto 15); el arcoíris, de 82,1 a 87,3
 > (punto 16; Vectorizer.ai 87,9), y la bici y el café de OpenMoji pasan por encima. Quedan 2 casos a más de un punto
-> por debajo: librería (−1,7) y pizza (−1,7), sin defecto que se vea. **Siguiente**: esos dos. Cómo se trabaja: `laboratorio/vectorizar/salida-variantes/variantes.sh
+> por debajo: librería (−1,7) y pizza (−1,7), sin defecto que se vea (ruido de la nota). **El cliente da el vectorizado por bueno (9-dic)**; lo que queda es
+> publicarlo en la próxima versión, con `serde_json` 1.0.157 en las notas, cuando el cliente lo diga. Si se vuelve al motor: `laboratorio/vectorizar/salida-variantes/variantes.sh
 > "nombre:VAR=x …"` y `comparar.py final10 nombre -d` (fuera de git; `final10.csv` es el banco de ahora, 85,74), con el
 > entorno de clang del Makefile. Cada cambio que se queda: constante, mismo resultado que la variante, punto en la ADR
 > 0041, `make comprobar`, commit, CI, Security, y la galería con `galeria/construir.py <csv>` y `publish_files`.

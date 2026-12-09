@@ -9,7 +9,7 @@ pruebas en verde y su línea en [sesiones.md](sesiones.md).
 ## Alta
 
 - **Vectorizar al nivel de Vectorizer.ai (ADR 0041, 2026-12-09)**: hecho en el motor y sin publicar; el cliente vio
-  la galería y lo ve «bastante bien». **Queda**: la tarjeta (−9,3) y el texto pequeño de Aldea, que sale áspero y con
+  la galería y lo ve «bastante bien». **Queda**: el texto pequeño de Aldea, que sale áspero y con
   huecos aunque la nota gane (cada letra repartida entre dos colores; Vectorizer.ai la hace de uno); el cohete de noto
   (−8,7) y el arcoíris (−5,8). Lo ya probado y descartado para el texto, en la ADR. El banco, con
   `laboratorio/vectorizar/salida-variantes/variantes.sh` y `comparar.py` (fuera de git).

@@ -23,7 +23,7 @@ punto por debajo. Lo que fallaba, mirado imagen a imagen:
 
 ## Decisión
 
-Diez cambios en `crates/vector`, cada uno medido en el banco entero:
+Once cambios en `crates/vector`, cada uno medido en el banco entero:
 
 1. **Colores de los trazos finos** (`paleta::trazos_finos`): píxeles que ninguna mezcla de los colores de alrededor
    explica (error de más de 20), que son el pico de su zona y **finos** (el fondo a uno o dos píxeles por los dos
@@ -67,6 +67,12 @@ Diez cambios en `crates/vector`, cada uno medido en el banco entero:
     vértices pero en otro orden, y como cada vértice caía sobre el contorno y el área se compensaba a medias (30,7 frente
     a 52,1), ni la comprobación del área del punto 6 ni la distancia lo veían. Librería, de 71,8 a 80,5; marea, a 83,3;
     Canadá a 128 px, de 89,9 a 93,5. Las fotos no pasan por aquí: no se nota y tienen miles de formas pequeñas.
+11. **Un píxel muy mal explicado (a más de 90) busca su par entre toda la paleta**, no solo entre sus candidatos. En la
+    tarjeta (blanco, naranja y azul marino), el gris de las señas, de 1 px, nunca llega a su tinta: queda en
+    (105, 112, 124), que es azul marino al 37 % sobre blanco, pero salía como naranja puro (a 150, y el azul marino a
+    152) porque no había azul marino puro cerca. Esos 342 falsos naranjas hacían del naranja un degradado de naranja a
+    gris, y el subtítulo naranja salía gris y sin tilde. De 68,4 a 80,6 (Vectorizer.ai, 77,6). A 60 rompía el borde
+    de las letras con degradado de marea (−20).
 
 ## Alternativas descartadas
 
@@ -97,17 +103,20 @@ Diez cambios en `crates/vector`, cada uno medido en el banco entero:
     texto que nunca llega a pura) en la búsqueda: nada, o peor.
   - Un desvío de 1,5 px o para formas de cualquier tamaño: la moneda −4,4 y Turquía −2,7, que tienen formas grandes y
     suaves.
+  - Para la tarjeta, exigir menos error para aceptar un color de trazo fino nuevo (10 o 6 en vez de 20): el gris de
+    1 px ya es una mezcla de blanco y azul marino, y no hay tinta que añadir. Y toda la paleta como «cerca» con el par
+    limitado a los candidatos: el gris pasaba a azul marino y la tarjeta bajaba a 62.
 
 ## Consecuencias
 
-- **Peso**: los 49 dibujos pesan 1,07 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
+- **Peso**: los 49 dibujos pesan 1,06 MB (Vectorizer.ai, 1,11; antes, 0,57). Bajar el detalle hasta su peso quitaba
   la ventaja: la nota cuesta bytes.
 - **Tiempo**: ilustraciones de 0,3 a 0,6 s de media (1,0 como mucho), logotipos de 0,5 a 0,6 s (1,7 como mucho),
   fotos de 2,3 a unos 7 s (8,6 como mucho). Dentro de los objetivos del hito 2 (2 s y 10 s). Los puntos 9 y 10 no
-  cambian el tiempo: medidos alternando con el código anterior, 7,5 a 9,2 s por foto en los dos, según la carga del
-  servidor.
+  cambian el tiempo, ni el 11: medidos alternando con el código anterior, de 7,3 a 11,6 s por foto con y sin ellos,
+  según la carga del servidor (otros proyectos con Chrome y Node; carga de 8 a 10 en 8 núcleos).
 - **Fotos**: de 10,8 a 19,1 de nota media, y de 19,7 a 28,0 MB.
-- Quedan **5 casos a más de un punto** de Vectorizer.ai: la tarjeta (−9,3), el cohete de noto (−8,7), el arcoíris
+- Quedan **4 casos a más de un punto** de Vectorizer.ai, ninguno de texto: el cohete de noto (−8,7), el arcoíris
   (−5,8), la bici (−2,6) y el girasol (−1,3). Y Aldea, que gana en nota pero no a la vista (abajo).
 
 ## Verificación
@@ -120,13 +129,15 @@ Diez cambios en `crates/vector`, cada uno medido en el banco entero:
   | Vectorizer.ai | 80,65 | — | 1,11 MB |
   | Motor de la 1.1.3 | 73,86 | 30 | 0,57 MB |
   | Con los ocho primeros cambios | 84,05 | 8 | 1,05 MB |
-  | **Ahora** | **84,76** | **5** | 1,07 MB |
+  | Con diez | 84,76 | 5 | 1,07 MB |
+  | **Ahora** | **85,01** | **4** | 1,06 MB |
 
   Pixel art, 100 (igual). Blanco y negro, de 83,2 a 86,1. Texto: café de 8,5 a 84,9 (Vectorizer.ai 65,9), hoja de
-  41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 68,4 (77,6),
-  marea de 72,1 a 83,3 (78,1). **Aldea, de 47,2 a 62,0** (Vectorizer.ai 55,5).
+  41,7 a 79,2 (75,6), aurora de 60,6 a 77,4 (64,4), librería de 2,1 a 80,5 (79,3), tarjeta de 12,1 a 80,6 (77,6),
+  marea de 72,1 a 83,6 (78,1). **Aldea, de 47,2 a 61,5** (Vectorizer.ai 55,5).
 - **Con los valores por defecto da exactamente lo mismo** que la mejor variante medida con variables de entorno
-  (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10), y quitar las variables de los bucles no cambió nada más que el
+  (cero diferencias en nota y bytes en los 62 casos; también tras los puntos 9 y 10; tras el 11, una: el icono de
+  Apolo, 70,04 frente a 69,95, porque la variante también ensanchaba la lista de colores cercanos), y quitar las variables de los bucles no cambió nada más que el
   tiempo.
 - Las pruebas de `apolo-vector` en verde, incluida la del fondo en degradado partido (que el punto 7 arregla).
 - **Visto por el cliente** (galería privada «Apolo frente a Vectorizer.ai», 46 dibujos, con los siete primeros

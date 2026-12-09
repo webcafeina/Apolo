@@ -164,8 +164,17 @@ pub fn mezclas(im: &Rgba, paleta: &[[u8; 3]], radio: i64) -> Vec<Mezcla> {
                         }
                     }
                 }
+                // Muy mal explicado (un gris de 1 px como naranja puro, a 150, en una paleta de tres colores donde el
+                // naranja gana al azul marino por poco): el par con cualquier color, no solo con los candidatos. Esos
+                // falsos naranjas hacían del naranja un degradado que volvía gris el texto naranja.
+                let todos: Vec<u16> = (0..pal.len() as u16).collect();
+                let base: &[u16] = if err > MUY_MAL * MUY_MAL {
+                    &todos
+                } else {
+                    &cand[..n]
+                };
                 for &kb in &cerca {
-                    for &ka in &cand[..n] {
+                    for &ka in base {
                         let (m, e) = elegir(&pal, &[ka, kb], c);
                         if e < otro.0 {
                             otro = (e, m);
@@ -261,6 +270,8 @@ const PURO: f32 = 12.0;
 
 /// Lo bien (distancia RGB) que tiene que explicar un píxel la mezcla con un color que no está alrededor.
 const EXACTO: f32 = 10.0;
+/// Error a partir del cual un píxel busca su par entre todos los colores de la paleta.
+const MUY_MAL: f32 = 90.0;
 
 /// Una segunda pasada sobre los píxeles mal explicados, ya decididos los degradados: se prueba también con el
 /// color de cada vecino que es muestra pura de un color plano de la paleta (a menos de 12), aunque no sea plano

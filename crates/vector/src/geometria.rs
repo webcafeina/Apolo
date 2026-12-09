@@ -37,6 +37,35 @@ pub fn area(p: &[P]) -> f64 {
         / 2.0
 }
 
+/// Área (sin signo) de una forma ajustada: las cúbicas, muestreadas en ocho puntos.
+pub fn area_forma(f: &crate::modelo::Forma) -> f64 {
+    use crate::modelo::{Forma, Tramo};
+    match f {
+        Forma::Circulo { r, .. } => std::f64::consts::PI * r * r,
+        Forma::Elipse { rx, ry, .. } => std::f64::consts::PI * rx * ry,
+        Forma::Tramos(t) => {
+            let mut p = Vec::new();
+            for s in t {
+                match *s {
+                    Tramo::Linea(a, _) => p.push(a),
+                    Tramo::Cubica(a, b, c, d) => {
+                        for k in 0..8 {
+                            let u = k as f64 / 8.0;
+                            let v = 1.0 - u;
+                            let w = [v * v * v, 3.0 * v * v * u, 3.0 * v * u * u, u * u * u];
+                            p.push((
+                                w[0] * a.0 + w[1] * b.0 + w[2] * c.0 + w[3] * d.0,
+                                w[0] * a.1 + w[1] * b.1 + w[2] * c.1 + w[3] * d.1,
+                            ));
+                        }
+                    }
+                }
+            }
+            area(&p).abs()
+        }
+    }
+}
+
 /// Cruce de las rectas a0→a1 y b0→b1 (infinitas).
 pub fn cruce(a0: P, a1: P, b0: P, b1: P) -> Option<P> {
     let (r, s) = (sub(a1, a0), sub(b1, b0));

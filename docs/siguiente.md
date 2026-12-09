@@ -1,6 +1,6 @@
 # Lo siguiente
 
-Última actualización: **2026-11-13**
+Última actualización: **2026-12-09**
 
 El plan entero salió de la sesión del 2026-10-06, decidido con el cliente en cuatro rondas de
 preguntas (ver [decisiones.md](decisiones.md)). Va **por entregas**; cada una se cierra con sus
@@ -8,9 +8,17 @@ pruebas en verde y su línea en [sesiones.md](sesiones.md).
 
 ## Alta
 
+- **Vectorizar al nivel de Vectorizer.ai (ADR 0041, 2026-12-09)**: hecho en el motor y sin publicar. **Queda**: que el
+  cliente mire la galería y diga qué ve peor; los 7 casos a más de un punto (el cohete de noto, la librería, el
+  arcoíris, el icono plano de Apolo, la bici, Canadá a 128 px y el girasol); el peso (un 10 % por encima de
+  Vectorizer.ai); y que el cliente pase `texto-marea` y `texto-tarjeta` por Vectorizer.ai, que faltaron. El banco,
+  con `laboratorio/vectorizar/salida-variantes/variantes.sh` y `comparar.py` (fuera de git).
+- **Para la próxima versión (decisión del cliente, 2026-12-09)**: `serde_json` 1.0.157 (RUSTSEC-2026-0649, 0650 y
+  0659; la 0650 es un desbordamiento de pila con JSON no fiable), ya en `main` desde c2916ed. El cliente prefirió no
+  sacar una 1.1.4 solo con esto y que vaya con las mejoras de vectorizar; **que salga en sus notas**.
 - ~~**Para las notas de la 1.1.3 y la web** (ADR 0040)~~: hecho el 2026-11-27. Publicada la 1.1.3 con la frase en
   `descargar.ts`, y comprobado por el cliente en Ubuntu y Fedora. **Queda**: `choco install apolo` en la VM de
-  Windows cuando Chocolatey apruebe la 1.1.3 (el marcador del gestor), y Aldea (deuda).
+  Windows cuando Chocolatey apruebe la 1.1.3 (el marcador del gestor), y ~~Aldea (deuda)~~ (57,5 frente a 55,5, ADR 0041).
 - **Hecho el 2026-11-27** lo de la nota de abajo, comprobado antes punto por punto: pruebas de los cuatro
   `rellenar.py` (`make empaquetado`), Homebrew carga las recetas en un Mac antes de empujarlas y «sin cambios»
   solo vale si el tap dice la versión, el marcador del gestor en Windows (Chocolatey; **sin ver en Windows**:

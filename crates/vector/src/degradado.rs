@@ -311,6 +311,38 @@ pub fn fusionar(
             vecinos[x.b as usize][x.a as usize] += 1;
         }
     }
+    // Y cuántas veces se tocan dos píxeles puros de colores distintos: en un degradado suave cortado en bandas no
+    // hay píxeles de mezcla entre una banda y la siguiente, y sin esto no eran vecinas. Solo para los colores que no
+    // comparten borde de mezcla con nadie: contarlo siempre unía bandas de verdad (el león, la cara sonriente).
+    let mut contacto = vec![vec![0usize; n]; n];
+    let alto = mezcla.len() / w as usize;
+    for y in 0..alto {
+        for x in 0..w as usize {
+            let i = y * w as usize + x;
+            let a = mezcla[i];
+            if a.a != a.b {
+                continue;
+            }
+            for j in [i + 1, i + w as usize] {
+                if (j == i + 1 && x + 1 == w as usize) || j >= mezcla.len() {
+                    continue;
+                }
+                let b = mezcla[j];
+                if b.a == b.b && b.a != a.a {
+                    contacto[a.a as usize][b.a as usize] += 1;
+                    contacto[b.a as usize][a.a as usize] += 1;
+                }
+            }
+        }
+    }
+    for k in 0..n {
+        if vecinos[k].iter().all(|&v| v < 8) {
+            vecinos[k] = contacto[k].clone();
+            for j in 0..n {
+                vecinos[j][k] = vecinos[j][k].max(contacto[k][j]);
+            }
+        }
+    }
     let mut orden: Vec<usize> = (0..n).collect();
     orden.sort_by(|a, b| pix[*b].len().cmp(&pix[*a].len()));
     let mut fusionado = vec![false; n];

@@ -98,6 +98,11 @@ pub fn casos(raiz: &std::path::Path) -> Vec<Caso> {
         v.push(Caso { id: format!("pixel-{i}"), grupo: Grupo::PixelArt, origen: Origen::Pixel { ruta: f(&format!("pixelarticons/{i}.svg")), celda: 24, escala: 1 } });
         v.push(Caso { id: format!("pixel-{i}-x8"), grupo: Grupo::PixelArt, origen: Origen::Pixel { ruta: f(&format!("pixelarticons/{i}.svg")), celda: 24, escala: 8 } });
     }
+    // Aldea, el logo de un cliente (2026-11-13): solo si está en esta máquina, porque no es nuestro y no va a git.
+    let aldea = raiz.join("../../capturas/cliente/Aldea.png");
+    if aldea.exists() {
+        v.push(Caso { id: "aldea".into(), grupo: Grupo::Logotipos, origen: Origen::Foto { ruta: aldea, lado_max: 1024 } });
+    }
     for (id, fichero) in [("arandanos", "arandanos.jpg"), ("pera", "pera.png"), ("retrato", "retrato.jpg"), ("mascara", "mascara.webp"), ("libwebp", "libwebp.webp")] {
         v.push(Caso { id: format!("foto-{id}"), grupo: Grupo::Fotos, origen: Origen::Foto { ruta: f(&format!("fotos/{fichero}")), lado_max: 1024 } });
     }

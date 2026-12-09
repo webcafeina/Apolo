@@ -69,6 +69,20 @@ herramienta oficial (56 de 56).
 - **No se ha medido en un Mac** ni en Windows: solo aquí. La memoria debería ser parecida o menor
   (no tienen el problema de glibc); los tiempos, otros.
 
+## Vectorizar al nivel de Vectorizer.ai (2026-12-09, ADR 0041)
+
+El banco entero (62 casos) en el VPS de 8 núcleos, de una imagen en una, con el motor nuevo frente al de la 1.1.3:
+
+| Grupo | Media antes | Media ahora | Máximo ahora |
+|---|---|---|---|
+| Blanco y negro | 0,2 s | 0,1 s | 0,3 s |
+| Ilustraciones | 0,3 s | 0,6 s | 1,0 s |
+| Logotipos | 0,5 s | 0,6 s | 1,7 s |
+| Fotos | 2,3 s | ~7 s | 8,6 s |
+
+Lo que cuesta es el contorno que conserva la tinta (4 × 4 subpíxeles por píxel), y solo se recorren los bloques con
+borde. Leer variables de entorno dentro de los bucles lo hacía diez veces más lento (docs/trampas.md).
+
 ## Vectorizar (hito 2, 2026-11-10, ADR 0039)
 
 Medido en el banco de `laboratorio/vectorizar/` (`APOLO_MOTORES=apolo-crate`), **de una imagen en una**:

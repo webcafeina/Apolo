@@ -791,3 +791,14 @@ una sola curva que no se podía ajustar y caía a rectas cortas, con los lados u
 y una franja a medias a lo largo de todo el borde. Arreglo en `crates/vector/src/poli.rs`: un lado cuatro veces
 más largo que sus vecinos es recta aunque no acabe en esquina, y las rectas que van por el marco se pegan a él.
 Para buscar algo así: el error por casillas de 64 px y por tipo de píxel (alfa 0, a medias, opaco). (2026-11-12)
+
+## Vectorizar: leer una variable de entorno dentro de un bucle lo hace diez veces más lento
+
+**Síntoma** (2026-12-09): con las variantes del banco puestas por variables de entorno (`APOLO_SUB`, `APOLO_RADIO_GRUPO`…),
+las ilustraciones pasaron de 0,3 a 3,2 s y las fotos de 2,3 a 15 s. Parecía el contorno de subpíxeles.
+
+**Causa**: `std::env::var` coge un cerrojo global y copia la cadena. Leída una vez por píxel (o por comparación de
+colores), en paralelo, se lleva casi todo el tiempo. Sacarla del bucle dejó las ilustraciones en 0,6 s sin cambiar ni
+un byte de la salida.
+
+**Cómo evitarlo**: en un experimento, la variable se lee una vez antes del bucle; en el código que se queda, constantes.

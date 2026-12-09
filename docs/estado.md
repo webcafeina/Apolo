@@ -7,7 +7,14 @@
 > **2026-12-09**: Security sin novedades (los 7 de Scorecard de siempre). **Chocolatey aprobó la 1.1.2 y la 1.1.3
 > el 2-dic.** La prueba de `choco install apolo` (el marcador del gestor) **queda aplazada por decisión del cliente**:
 > su Windows tiene Apolo instalado con el instalador de la web; se hará si algún día lo instala con Chocolatey.
-> **winget**: el #491138 pasó toda la validación y espera moderador (New-Package) desde el 27-nov. Aldea, pendiente.
+> **winget**: el #491138 pasó toda la validación y espera moderador (New-Package) desde el 27-nov. **`serde_json`
+> 1.0.157** por tres avisos nuevos, en `main` y para la próxima versión (decisión del cliente, `siguiente.md`). **Vectorizar al
+> nivel de Vectorizer.ai** (el cliente: «no solo mejorar el logo para Aldea»): **hecho en el motor, sin publicar** (ADR
+> 0041). En los 47 dibujos con referencia de Vectorizer.ai, **84,7 frente a 80,8** (el motor de la 1.1.3, 75,2); 7 casos
+> a más de un punto por debajo (antes 28); **Aldea 57,5 frente a 55,5**; texto pequeño de 2-40 a 72-83; tiempos dentro
+> de objetivo; peso un 10 % por encima del suyo. Galería para el cliente (artefacto privado «Apolo frente a
+> Vectorizer.ai»). **Siguiente**: que el cliente la mire; los 7 casos que quedan (cohete de noto −9, librería −7,5,
+> arcoíris −5,8, Apolo plano −4,2…); faltan los SVG de Vectorizer.ai de `texto-marea` y `texto-tarjeta`.
 
 > **PARADA AQUÍ (2026-11-27, 12:49 UTC): v1.1.3 PUBLICADA.** Borrador revisado: 50/50 sumas, 20 copias con
 > nombre fijo idénticas, `latest.json` con 18 plataformas y 18/18 firmas con URL de la v1.1.3, procedencia 52/52,

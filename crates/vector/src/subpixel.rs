@@ -9,6 +9,32 @@
 
 use crate::imagen::Rgba;
 use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, Hasher};
+
+/// Un hash de multiplicar y rotar (el de rustc, FxHash) para las aristas: el de la biblioteca estándar resiste
+/// ataques que aquí no hay, y con la cuadrícula de subpíxeles era la mitad del tiempo.
+#[derive(Default)]
+struct Fx(u64);
+impl Hasher for Fx {
+    fn write(&mut self, b: &[u8]) {
+        for &x in b {
+            self.write_u64(x as u64);
+        }
+    }
+    fn write_u8(&mut self, x: u8) {
+        self.write_u64(x as u64);
+    }
+    fn write_i64(&mut self, x: i64) {
+        self.write_u64(x as u64);
+    }
+    fn write_u64(&mut self, x: u64) {
+        self.0 = (self.0.rotate_left(5) ^ x).wrapping_mul(0x51_7c_c1_b7_27_22_0a_95);
+    }
+    fn finish(&self) -> u64 {
+        self.0
+    }
+}
+type Rapido = BuildHasherDefault<Fx>;
 
 fn dist2(a: [f32; 3], b: [f32; 3]) -> f32 {
     (a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2)
@@ -136,6 +162,9 @@ const MAL_EXPLICADO: f32 = 25.0;
 /// Lo cerca (distancia RGB) que tiene que estar un píxel de un color de la paleta para contar como muestra pura.
 const PURO: f32 = 12.0;
 
+/// Lo bien (distancia RGB) que tiene que explicar un píxel la mezcla con un color que no está alrededor.
+const EXACTO: f32 = 10.0;
+
 /// Una segunda pasada sobre los píxeles mal explicados, ya decididos los degradados: se prueba también con el
 /// color de cada vecino que es muestra pura de un color plano de la paleta (a menos de 12), aunque no sea plano
 /// él mismo. El centro de un trazo fino (la punta de un rayo, un trazo de una silueta, una estrella pequeña) no
@@ -200,6 +229,29 @@ pub fn afinar(
                     }
                 }
             }
+            // Y el color de la paleta que mejor lo explica mezclado con alguno de los que ya hay: el gris de una
+            // línea fina entre crema y negro está más cerca de un rojo de la paleta que del negro, pero es negro a
+            // medias, y el negro no tiene muestras puras cerca.
+            {
+                let n = cand.len();
+                let mut mejor = (f32::MAX, 0u16);
+                for kb in (0..pal.len() as u16).filter(|&k| libre(k) && !cand[..n].contains(&k)) {
+                    for &ka in &cand[..n] {
+                        let (_, e) = elegir(&pal, &[ka, kb], c);
+                        if e < mejor.0 {
+                            mejor = (e, kb);
+                        }
+                    }
+                }
+                // Solo si la mezcla lo explica casi exacto: en el borde de un degradado aproximado, cualquier color
+                // lejano «explica» un poco mejor y el píxel acaba en una capa que no es la suya.
+                if mejor.0 <= EXACTO * EXACTO && mejor.0 < 0.5 * err {
+                    let (nueva, _) = elegir(&pal, &[cand.clone(), vec![mejor.1]].concat(), c);
+                    m[i] = nueva;
+                    cambiados += 1;
+                    continue;
+                }
+            }
             if cand.len() == antes {
                 continue;
             }
@@ -246,6 +298,80 @@ pub fn transparencia(im: &Rgba, paleta: &[[u8; 3]], m: &mut [Mezcla], transparen
     }
 }
 
+/// Lo cerca que tiene que estar un color del segmento entre otros dos para contar como «entre ellos».
+const ENTRE: f32 = 40.0;
+
+/// Cuánto se retira la capa de debajo en el borde de la de encima: su línea de 0,5 pasa a donde la de encima
+/// cubre el 90 % del píxel. Del todo (hasta 0) deja escalones que el ajuste copia nodo a nodo.
+const RETRAER: f32 = 0.8;
+
+/// Como `cobertura`, pero la capa (`propio` y todo lo de encima) no llega hasta los bordes que los colores de
+/// encima tienen con lo de fuera: ahí la tapa el color de encima, y si llegara justo hasta el borde, el ajuste
+/// de curvas de las dos capas no coincide y asoma un filo de la de abajo (el contorno negro alrededor del
+/// humo gris de una taza). Se queda en los píxeles que son del todo de un color de encima.
+///
+/// Solo entre colores planos (`plano`): un degradado no tiene un borde de color fijo, y retraer debajo de él
+/// abría huecos (Aldea, el icono de Apolo).
+///
+/// Y solo si el color propio no está entre los dos de la mezcla: en un degradado cortado en bandas, un píxel
+/// sale como mezcla de dos bandas que no son vecinas, y la de en medio no se puede retirar de ahí.
+pub fn cobertura_retraida(
+    m: &[Mezcla],
+    dentro: &[bool],
+    propio: usize,
+    plano: &[bool],
+    pal: &[[u8; 3]],
+    ancho: usize,
+) -> Vec<f32> {
+    let entre = |p: usize, a: usize, b: usize| -> bool {
+        if p >= pal.len() || a >= pal.len() || b >= pal.len() {
+            return false; // lo transparente no está entre nada
+        }
+        let f = |c: [u8; 3]| [c[0] as f32, c[1] as f32, c[2] as f32];
+        let (p, a, b) = (f(pal[p]), f(pal[a]), f(pal[b]));
+        let ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        let ap = [p[0] - a[0], p[1] - a[1], p[2] - a[2]];
+        let l2 = ab.iter().map(|v| v * v).sum::<f32>().max(1e-6);
+        let t = (ap.iter().zip(&ab).map(|(x, y)| x * y).sum::<f32>() / l2).clamp(0.0, 1.0);
+        let d2: f32 = (0..3).map(|i| (ap[i] - t * ab[i]).powi(2)).sum();
+        d2 < ENTRE * ENTRE
+    };
+    let cob = cobertura(m, dentro);
+    let alto = m.len() / ancho.max(1);
+    // Solo en el borde de la capa (algún vecino queda fuera): dentro de ella, retirar abre un agujero que tapa otra
+    // forma, y entre los dos bordes suavizados queda un hilo del color de fuera.
+    let en_borde = |i: usize| -> bool {
+        let (x, y) = (i % ancho, i / ancho);
+        x == 0
+            || y == 0
+            || x + 1 == ancho
+            || y + 1 == alto
+            || cob[i - 1] < 0.5
+            || cob[i + 1] < 0.5
+            || cob[i - ancho] < 0.5
+            || cob[i + ancho] < 0.5
+    };
+    m.iter()
+        .enumerate()
+        .map(|(i, x)| {
+            let (a, b) = (x.a as usize, x.b as usize);
+            let (da, db) = (dentro[a], dentro[b]);
+            let encima = if da { a } else { b };
+            if da != db
+                && encima != propio
+                && plano[encima]
+                && plano[propio]
+                && !entre(propio, a, b)
+                && en_borde(i)
+            {
+                // Borde entre un color de encima y lo de fuera.
+                return ((cob[i] - RETRAER) / (1.0 - RETRAER)).clamp(0.0, 1.0);
+            }
+            cob[i]
+        })
+        .collect()
+}
+
 /// Cobertura de la capa `dentro` en cada píxel.
 pub fn cobertura(m: &[Mezcla], dentro: &[bool]) -> Vec<f32> {
     m.iter()
@@ -263,6 +389,17 @@ type Arista = (i64, i64, u8);
 /// Línea de nivel 0,5 de `v` (ancho×alto, en los centros de los píxeles), con un borde de 0 alrededor
 /// para que todo contorno se cierre. Devuelve polígonos cerrados en coordenadas de la imagen.
 pub fn contornos(v: &[f32], ancho: usize, alto: usize) -> Vec<Vec<Pt>> {
+    contornos_en(v, ancho, alto, None)
+}
+
+/// Bloques de `s`×`s` celdas que hay que recorrer (los demás no tienen borde): `activo[by * bw + bx]`.
+struct Bloques<'a> {
+    activo: &'a [bool],
+    bw: usize,
+    s: usize,
+}
+
+fn contornos_en(v: &[f32], ancho: usize, alto: usize, bloques: Option<Bloques>) -> Vec<Vec<Pt>> {
     let (w, h) = (ancho as i64 + 2, alto as i64 + 2);
     let val = |i: i64, j: i64| -> f32 {
         if i <= 0 || j <= 0 || i >= w - 1 || j >= h - 1 {
@@ -284,13 +421,34 @@ pub fn contornos(v: &[f32], ancho: usize, alto: usize) -> Vec<Vec<Pt>> {
         let (x0, y0) = (i as f64 - 0.5, j as f64 - 0.5);
         if d == 0 { (x0 + t, y0) } else { (x0, y0 + t) }
     };
-    let mut vecinos: HashMap<Arista, Vec<Arista>> = HashMap::new();
+    let mut vecinos: HashMap<Arista, Vec<Arista>, Rapido> = HashMap::default();
     let mut une = |a: (i64, i64, u8), b: (i64, i64, u8)| {
         vecinos.entry(a).or_default().push(b);
         vecinos.entry(b).or_default().push(a);
     };
-    for j in 0..h - 1 {
-        for i in 0..w - 1 {
+    let mut celdas: Vec<(i64, i64)> = Vec::new();
+    match &bloques {
+        None => {
+            for j in 0..h - 1 {
+                for i in 0..w - 1 {
+                    celdas.push((i, j));
+                }
+            }
+        }
+        Some(b) => {
+            let s = b.s as i64;
+            for (k, _) in b.activo.iter().enumerate().filter(|x| *x.1) {
+                let (bx, by) = ((k % b.bw) as i64, (k / b.bw) as i64);
+                for j in by * s..(by * s + s).min(h - 1) {
+                    for i in bx * s..(bx * s + s).min(w - 1) {
+                        celdas.push((i, j));
+                    }
+                }
+            }
+        }
+    }
+    for (i, j) in celdas {
+        {
             let (v00, v10, v01, v11) = (val(i, j), val(i + 1, j), val(i, j + 1), val(i + 1, j + 1));
             let k = (v00 >= 0.5) as u8
                 | ((v10 >= 0.5) as u8) << 1
@@ -320,7 +478,7 @@ pub fn contornos(v: &[f32], ancho: usize, alto: usize) -> Vec<Vec<Pt>> {
             }
         }
     }
-    let mut hechos: std::collections::HashSet<(i64, i64, u8)> = std::collections::HashSet::new();
+    let mut hechos: std::collections::HashSet<(i64, i64, u8), Rapido> = Default::default();
     let mut claves: Vec<_> = vecinos.keys().copied().collect();
     claves.sort();
     let mut lazos = Vec::new();
@@ -350,6 +508,161 @@ pub fn contornos(v: &[f32], ancho: usize, alto: usize) -> Vec<Vec<Pt>> {
         }
     }
     lazos
+}
+
+/// Como `contornos`, pero conservando la tinta de cada píxel: cada uno se parte en `s`×`s` subpíxeles y se
+/// llenan tantos como diga su cobertura, empezando por los que la cobertura interpolada (bilineal entre los
+/// centros) pone más altos, que son los del lado de los vecinos con más tinta. Con la línea de nivel 0,5 de la
+/// cobertura interpolada, un trazo de 1 px que cae entre dos píxeles (los dos al 50 %) no llega a 0,5 en ningún
+/// sitio y desaparece; así sale entero, con su anchura. Los puntos, en coordenadas de la imagen.
+pub fn contornos_conservando(v: &[f32], ancho: usize, alto: usize, s: usize) -> Vec<Vec<Pt>> {
+    if s <= 1 {
+        return contornos(v, ancho, alto);
+    }
+    let (sw, sh) = (ancho * s, alto * s);
+    let val = |i: i64, j: i64| -> f32 {
+        if i < 0 || j < 0 || i >= ancho as i64 || j >= alto as i64 {
+            0.0
+        } else {
+            v[j as usize * ancho + i as usize]
+        }
+    };
+    // Bilineal sobre los centros de los píxeles (el de (i, j) está en (i + 0,5, j + 0,5)).
+    let bilineal = |x: f64, y: f64| -> f32 {
+        let (fx, fy) = (x - 0.5, y - 0.5);
+        let (x0, y0) = (fx.floor(), fy.floor());
+        let (tx, ty) = ((fx - x0) as f32, (fy - y0) as f32);
+        let (i, j) = (x0 as i64, y0 as i64);
+        let a = val(i, j) * (1.0 - tx) + val(i + 1, j) * tx;
+        let b = val(i, j + 1) * (1.0 - tx) + val(i + 1, j + 1) * tx;
+        a * (1.0 - ty) + b * ty
+    };
+    let mut f = vec![0f32; sw * sh];
+    let total = s * s;
+    let mut sub = vec![0f32; total];
+    let mut orden = vec![0f32; total];
+    for py in 0..alto {
+        for px in 0..ancho {
+            let t = v[py * ancho + px].clamp(0.0, 1.0);
+            let k = (t * total as f32).round() as usize;
+            if k == 0 {
+                continue; // todo a 0: debajo de 0,5
+            }
+            if k >= total {
+                for b in 0..s {
+                    for a in 0..s {
+                        f[(py * s + b) * sw + px * s + a] = 1.0;
+                    }
+                }
+                continue;
+            }
+            for b in 0..s {
+                for a in 0..s {
+                    let x = px as f64 + (a as f64 + 0.5) / s as f64;
+                    let y = py as f64 + (b as f64 + 0.5) / s as f64;
+                    sub[b * s + a] = bilineal(x, y);
+                }
+            }
+            orden.copy_from_slice(&sub);
+            orden.sort_by(|p, q| q.total_cmp(p));
+            // El umbral, a medio camino entre el último que entra y el primero que no.
+            let umbral = (orden[k - 1] + orden[k]) / 2.0;
+            for b in 0..s {
+                for a in 0..s {
+                    // Ya en [0, 1]: los que entran, por encima de 0,5 y con su pendiente; los demás, debajo.
+                    let d = sub[b * s + a] - umbral;
+                    f[(py * s + b) * sw + px * s + a] = (0.5 + d * 4.0).clamp(0.0, 1.0);
+                }
+            }
+        }
+    }
+    // Estado de cada píxel: 0 vacío, 1 lleno, 2 a medias. Un bloque de celdas toca los píxeles (bx-1, bx) ×
+    // (by-1, by); solo puede tener borde si alguno está a medias o los hay vacíos y llenos.
+    let estado = |px: i64, py: i64| -> u8 {
+        if px < 0 || py < 0 || px >= ancho as i64 || py >= alto as i64 {
+            return 0;
+        }
+        let i = py as usize * ancho + px as usize;
+        let k = (v[i].clamp(0.0, 1.0) * total as f32).round() as usize;
+        if k == 0 {
+            0
+        } else if k >= total {
+            1
+        } else {
+            2
+        }
+    };
+    let (bw, bh) = (ancho + 1, alto + 1);
+    let mut activo = vec![false; bw * bh];
+    for by in 0..bh as i64 {
+        for bx in 0..bw as i64 {
+            let e = [
+                estado(bx - 1, by - 1),
+                estado(bx, by - 1),
+                estado(bx - 1, by),
+                estado(bx, by),
+            ];
+            activo[by as usize * bw + bx as usize] =
+                e.contains(&2) || (e.contains(&0) && e.contains(&1));
+        }
+    }
+    let k = 1.0 / s as f64;
+    contornos_en(
+        &f,
+        sw,
+        sh,
+        Some(Bloques {
+            activo: &activo,
+            bw,
+            s,
+        }),
+    )
+    .into_iter()
+    .map(|l| {
+        let l: Vec<Pt> = l.into_iter().map(|(x, y)| (x * k, y * k)).collect();
+        remuestrear(&l, PASO)
+    })
+    .collect()
+}
+
+/// La separación (en píxeles) de los puntos del contorno de subpíxeles al pasarlo al ajuste.
+const PASO: f64 = 0.7;
+
+/// Vuelve a muestrear un lazo cerrado con puntos cada `paso` de longitud: el suavizado y el ajuste de curvas
+/// están pensados para un punto por píxel, y con los de subpíxel toman el zigzag por esquinas.
+fn remuestrear(l: &[Pt], paso: f64) -> Vec<Pt> {
+    let n = l.len();
+    if n < 4 || paso <= 0.0 {
+        return l.to_vec();
+    }
+    let total: f64 = (0..n).map(|i| dist(l[i], l[(i + 1) % n])).sum();
+    let m = ((total / paso).round() as usize).max(4);
+    if m >= n {
+        return l.to_vec();
+    }
+    let d = total / m as f64;
+    let mut out = Vec::with_capacity(m);
+    let (mut i, mut hecho, mut sig) = (0usize, 0.0f64, 0.0f64);
+    while out.len() < m {
+        let (a, b) = (l[i % n], l[(i + 1) % n]);
+        let s = dist(a, b);
+        if hecho + s >= sig {
+            let t = if s > 0.0 { (sig - hecho) / s } else { 0.0 };
+            out.push((a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1)));
+            sig += d;
+        } else {
+            hecho += s;
+            i += 1;
+            if i > 2 * n {
+                break;
+            }
+        }
+    }
+    out
+}
+
+fn dist(a: Pt, b: Pt) -> f64 {
+    ((a.0 - b.0).powi(2) + (a.1 - b.1).powi(2)).sqrt()
 }
 
 /// Douglas-Peucker sobre un polígono cerrado.

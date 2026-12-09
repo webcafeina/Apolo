@@ -420,6 +420,12 @@ fn islas_por_color(m: &[subpixel::Mezcla], w: usize, h: usize, n: usize) -> Vec<
 }
 
 fn apolo_crate(im: &Rgba, _: Grupo) -> Result<String, String> {
-    let doc = apolo_vector::vectorizar(&apolo_vector::Rgba::nueva(im.ancho, im.alto, im.px.clone()), &apolo_vector::OpcionesVector::default())?;
+    let doc = apolo_vector::vectorizar(&apolo_vector::Rgba::nueva(im.ancho, im.alto, im.px.clone()), &{
+        let mut o = apolo_vector::OpcionesVector::default();
+        if let Some(d) = std::env::var("APOLO_DETALLE").ok().and_then(|v| v.parse().ok()) {
+            o.detalle = d;
+        }
+        o
+    })?;
     Ok(apolo_vector::svg::escribir(&doc))
 }

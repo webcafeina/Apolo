@@ -1,8 +1,8 @@
 //! El motor: de la imagen al [`Documento`].
 
-use crate::geometria::{P, area};
+use crate::geometria::{P, area, area_forma};
 use crate::imagen::Rgba;
-use crate::modelo::{Capa, Documento, Forma, Relleno};
+use crate::modelo::{Capa, Documento, Forma, Relleno, Tramo};
 use crate::{degradado, paleta, pixelart, poli, subpixel};
 use rayon::prelude::*;
 
@@ -146,10 +146,15 @@ fn paleta_de(im: &Rgba, tipo: TipoImagen, o: &OpcionesVector) -> Result<Vec<[u8;
             }
         }
         _ => {
-            let p = paleta::detectar(im, maximo.unwrap_or(48));
+            let mut p = paleta::detectar(im, maximo.unwrap_or(48));
             if p.is_empty() {
                 paleta::cuantizar(im, maximo.unwrap_or(24) as u32)?.1
             } else {
+                // Los colores de los trazos finos, que no tienen píxeles planos; no con un máximo de colores.
+                if maximo.is_none() {
+                    let extra = paleta::trazos_finos(im, &p);
+                    p.extend(extra);
+                }
                 p
             }
         }
@@ -247,6 +252,9 @@ pub fn vectorizar(im: &Rgba, o: &OpcionesVector) -> Result<Documento, String> {
 }
 
 /// Las tolerancias según el detalle: 75 son las del banco; cada 25 por encima, la mitad; por debajo, el doble.
+/// Cada píxel se parte en 4×4 para trazar el contorno conservando su tinta (`subpixel::contornos_conservando`).
+const SUBPIXELES: usize = 4;
+
 fn factor_detalle(detalle: u8) -> f64 {
     2f64.powf((75.0 - detalle.min(100) as f64) / 25.0)
 }
@@ -271,6 +279,10 @@ fn pintar(
     let relleno = |k: usize| rellenos[k].clone().unwrap_or(Relleno::Color(pal[k]));
     // Cada capa es independiente (su cobertura incluye las de encima): se calculan en paralelo y se
     // apilan en orden.
+    // Los colores sin degradado (y no lo transparente, que no tiene relleno).
+    let planos: Vec<bool> = (0..n)
+        .map(|k| k < pal.len() && rellenos[k].is_none())
+        .collect();
     let capas: Vec<Capa> = (1..orden.len())
         .into_par_iter()
         .filter_map(|r| {
@@ -279,7 +291,7 @@ fn pintar(
             for &q in &orden[r..] {
                 dentro[q] = true;
             }
-            let cob = subpixel::cobertura(mezcla, &dentro);
+            let cob = subpixel::cobertura_retraida(mezcla, &dentro, k, &planos, pal, w as usize);
             let muestra = |x: f64, y: f64| -> f32 {
                 // Bilineal sobre los centros de los píxeles; fuera de la imagen, 0.
                 let (fx, fy) = (x - 0.5, y - 0.5);
@@ -296,13 +308,29 @@ fn pintar(
                 let b = v(x0, y0 + 1.0) * (1.0 - tx) + v(x0 + 1.0, y0 + 1.0) * tx;
                 a * (1.0 - ty) + b * ty
             };
-            let formas: Vec<Forma> = subpixel::contornos(&cob, w as usize, h as usize)
-                .into_par_iter()
-                .filter(|lazo: &Vec<P>| area(lazo).abs() >= minima)
-                .filter_map(|lazo| {
-                    poli::ajustar(&lazo, tol_poli, tol_curva, &muestra, (w, h), !foto)
-                })
-                .collect();
+            let formas: Vec<Forma> =
+                subpixel::contornos_conservando(&cob, w as usize, h as usize, SUBPIXELES)
+                    .into_par_iter()
+                    .filter(|lazo: &Vec<P>| area(lazo).abs() >= minima)
+                    .filter_map(|lazo| {
+                        let f = poli::ajustar(&lazo, tol_poli, tol_curva, &muestra, (w, h), !foto)?;
+                        // Un lazo raro (un hilo fino que se cierra sobre sí mismo) puede salir del ajuste como una
+                        // forma muy distinta: un triángulo de quince píxeles donde había un hilo. Si el área no se
+                        // parece, el polígono simplificado.
+                        let (a0, a1) = (area(&lazo).abs(), area_forma(&f));
+                        if (a1 - a0).abs() > (0.5 * a0).max(6.0) {
+                            let p = subpixel::simplificar(&lazo, tol_poli);
+                            return (p.len() >= 3).then(|| {
+                                Forma::Tramos(
+                                    (0..p.len())
+                                        .map(|i| Tramo::Linea(p[i], p[(i + 1) % p.len()]))
+                                        .collect(),
+                                )
+                            });
+                        }
+                        Some(f)
+                    })
+                    .collect();
             (!formas.is_empty()).then(|| Capa {
                 relleno: relleno(k),
                 formas,

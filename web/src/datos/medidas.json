@@ -1,6 +1,6 @@
 {
-  "version": "apolo 1.1.2",
-  "fecha": "2026-11-13",
+  "version": "apolo 1.1.4",
+  "fecha": "2026-12-09",
   "fotos": {
     "imagenes": 24,
     "ancho": 768,
@@ -35,13 +35,13 @@
   "vector": {
     "original": 20025,
     "lado": 512,
-    "nota": 81.7,
-    "formas": 17,
-    "nodos": 372,
-    "colores": 4,
-    "svg": 6886,
-    "pdf": 3515,
-    "eps": 8653,
-    "dxf": 42527
+    "nota": 87.2,
+    "formas": 16,
+    "nodos": 410,
+    "colores": 5,
+    "svg": 6992,
+    "pdf": 3746,
+    "eps": 8436,
+    "dxf": 32052
   }
 }

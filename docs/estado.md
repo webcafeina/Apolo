@@ -4,6 +4,12 @@
 
 ## Dónde se paró, y por dónde se sigue
 
+> **PARADA AQUÍ (2026-12-09, noche): la 1.1.4, preparada para etiquetar** (el cliente: «tienes mi sí explícito para
+> todo»). Lleva el vectorizado de la ADR 0041 (17 cambios; 86,2 frente a 80,7 en los 49 dibujos) y `serde_json`
+> 1.0.157. Versión a 1.1.4, notas en `.github/notas/v1.1.4.md`, medidas de la web (el sol: 87,2 con 7 KB) y capturas
+> de la web y del README nuevas. Al etiquetar: revisar el borrador como el de la 1.1.3 y publicar; luego `canales.yml`
+> sube Chocolatey y winget.
+
 > **2026-12-09**: Security sin novedades (los 7 de Scorecard de siempre). **Chocolatey aprobó la 1.1.2 y la 1.1.3
 > el 2-dic.** La prueba de `choco install apolo` (el marcador del gestor) **queda aplazada por decisión del cliente**:
 > su Windows tiene Apolo instalado con el instalador de la web; se hará si algún día lo instala con Chocolatey.

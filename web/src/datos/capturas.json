@@ -12,12 +12,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 104204,
-            "estudio-claro-1280.webp": 169534,
-            "estudio-claro-2560.avif": 311353,
-            "estudio-oscuro-1280.avif": 113547,
-            "estudio-oscuro-1280.webp": 184908,
-            "estudio-oscuro-2560.avif": 194432
+            "estudio-claro-1280.avif": 104254,
+            "estudio-claro-1280.webp": 169550,
+            "estudio-claro-2560.avif": 311367,
+            "estudio-oscuro-1280.avif": 113504,
+            "estudio-oscuro-1280.webp": 184896,
+            "estudio-oscuro-2560.avif": 194435
           }
         },
         "en": {
@@ -25,12 +25,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 103847,
-            "estudio-claro-1280.webp": 168536,
-            "estudio-claro-2560.avif": 309912,
-            "estudio-oscuro-1280.avif": 113173,
-            "estudio-oscuro-1280.webp": 183584,
-            "estudio-oscuro-2560.avif": 193780
+            "estudio-claro-1280.avif": 103811,
+            "estudio-claro-1280.webp": 168526,
+            "estudio-claro-2560.avif": 309865,
+            "estudio-oscuro-1280.avif": 113191,
+            "estudio-oscuro-1280.webp": 183570,
+            "estudio-oscuro-2560.avif": 193767
           }
         }
       },
@@ -40,12 +40,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 158646,
-            "diferencias-claro-1280.webp": 200674,
-            "diferencias-claro-2560.avif": 396922,
-            "diferencias-oscuro-1280.avif": 164545,
-            "diferencias-oscuro-1280.webp": 215620,
-            "diferencias-oscuro-2560.avif": 240454
+            "diferencias-claro-1280.avif": 158686,
+            "diferencias-claro-1280.webp": 200688,
+            "diferencias-claro-2560.avif": 397181,
+            "diferencias-oscuro-1280.avif": 164530,
+            "diferencias-oscuro-1280.webp": 215614,
+            "diferencias-oscuro-2560.avif": 240359
           }
         },
         "en": {
@@ -53,12 +53,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 157732,
-            "diferencias-claro-1280.webp": 199142,
-            "diferencias-claro-2560.avif": 339182,
-            "diferencias-oscuro-1280.avif": 163850,
-            "diferencias-oscuro-1280.webp": 213566,
-            "diferencias-oscuro-2560.avif": 238573
+            "diferencias-claro-1280.avif": 157717,
+            "diferencias-claro-1280.webp": 199122,
+            "diferencias-claro-2560.avif": 394763,
+            "diferencias-oscuro-1280.avif": 163864,
+            "diferencias-oscuro-1280.webp": 213554,
+            "diferencias-oscuro-2560.avif": 238541
           }
         }
       },
@@ -68,12 +68,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 29031,
-            "lotes-claro-1280.webp": 59414,
-            "lotes-claro-2560.avif": 52766,
-            "lotes-oscuro-1280.avif": 29755,
-            "lotes-oscuro-1280.webp": 70108,
-            "lotes-oscuro-2560.avif": 36772
+            "lotes-claro-1280.avif": 29822,
+            "lotes-claro-1280.webp": 60662,
+            "lotes-claro-2560.avif": 53430,
+            "lotes-oscuro-1280.avif": 30663,
+            "lotes-oscuro-1280.webp": 70064,
+            "lotes-oscuro-2560.avif": 35907
           }
         },
         "en": {
@@ -81,12 +81,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 31452,
-            "lotes-claro-1280.webp": 61250,
-            "lotes-claro-2560.avif": 53379,
-            "lotes-oscuro-1280.avif": 29978,
-            "lotes-oscuro-1280.webp": 70660,
-            "lotes-oscuro-2560.avif": 36040
+            "lotes-claro-1280.avif": 32080,
+            "lotes-claro-1280.webp": 62368,
+            "lotes-claro-2560.avif": 55386,
+            "lotes-oscuro-1280.avif": 30996,
+            "lotes-oscuro-1280.webp": 71834,
+            "lotes-oscuro-2560.avif": 35672
           }
         }
       },
@@ -97,11 +97,11 @@
           "propia": true,
           "pesos": {
             "agentes-claro-1280.avif": 51681,
-            "agentes-claro-1280.webp": 85612,
-            "agentes-claro-2560.avif": 112467,
-            "agentes-oscuro-1280.avif": 56904,
-            "agentes-oscuro-1280.webp": 98092,
-            "agentes-oscuro-2560.avif": 74043
+            "agentes-claro-1280.webp": 85600,
+            "agentes-claro-2560.avif": 109530,
+            "agentes-oscuro-1280.avif": 56909,
+            "agentes-oscuro-1280.webp": 98080,
+            "agentes-oscuro-2560.avif": 74033
           }
         },
         "en": {
@@ -109,12 +109,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 51061,
-            "agentes-claro-1280.webp": 82604,
-            "agentes-claro-2560.avif": 111685,
-            "agentes-oscuro-1280.avif": 55186,
-            "agentes-oscuro-1280.webp": 94208,
-            "agentes-oscuro-2560.avif": 67990
+            "agentes-claro-1280.avif": 51041,
+            "agentes-claro-1280.webp": 82582,
+            "agentes-claro-2560.avif": 107744,
+            "agentes-oscuro-1280.avif": 55179,
+            "agentes-oscuro-1280.webp": 94198,
+            "agentes-oscuro-2560.avif": 67983
           }
         }
       },
@@ -124,12 +124,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 59747,
-            "vectorizar-claro-1280.webp": 96838,
-            "vectorizar-claro-2560.avif": 107732,
-            "vectorizar-oscuro-1280.avif": 63607,
-            "vectorizar-oscuro-1280.webp": 108094,
-            "vectorizar-oscuro-2560.avif": 74614
+            "vectorizar-claro-1280.avif": 59096,
+            "vectorizar-claro-1280.webp": 96668,
+            "vectorizar-claro-2560.avif": 107120,
+            "vectorizar-oscuro-1280.avif": 62948,
+            "vectorizar-oscuro-1280.webp": 106962,
+            "vectorizar-oscuro-2560.avif": 73529
           }
         },
         "en": {
@@ -137,12 +137,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 59480,
-            "vectorizar-claro-1280.webp": 96392,
-            "vectorizar-claro-2560.avif": 105852,
-            "vectorizar-oscuro-1280.avif": 63323,
-            "vectorizar-oscuro-1280.webp": 107590,
-            "vectorizar-oscuro-2560.avif": 73691
+            "vectorizar-claro-1280.avif": 59081,
+            "vectorizar-claro-1280.webp": 96154,
+            "vectorizar-claro-2560.avif": 109252,
+            "vectorizar-oscuro-1280.avif": 62439,
+            "vectorizar-oscuro-1280.webp": 106406,
+            "vectorizar-oscuro-2560.avif": 74049
           }
         }
       }
@@ -154,12 +154,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 139464,
-            "estudio-claro-1280.webp": 225166,
-            "estudio-claro-2560.avif": 477148,
-            "estudio-oscuro-1280.avif": 154576,
-            "estudio-oscuro-1280.webp": 246170,
-            "estudio-oscuro-2560.avif": 253205
+            "estudio-claro-1280.avif": 139403,
+            "estudio-claro-1280.webp": 225056,
+            "estudio-claro-2560.avif": 414151,
+            "estudio-oscuro-1280.avif": 154573,
+            "estudio-oscuro-1280.webp": 246174,
+            "estudio-oscuro-2560.avif": 253172
           }
         },
         "en": {
@@ -167,12 +167,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 138637,
-            "estudio-claro-1280.webp": 224016,
-            "estudio-claro-2560.avif": 478545,
-            "estudio-oscuro-1280.avif": 152993,
-            "estudio-oscuro-1280.webp": 244864,
-            "estudio-oscuro-2560.avif": 252505
+            "estudio-claro-1280.avif": 138631,
+            "estudio-claro-1280.webp": 224026,
+            "estudio-claro-2560.avif": 478415,
+            "estudio-oscuro-1280.avif": 152972,
+            "estudio-oscuro-1280.webp": 244854,
+            "estudio-oscuro-2560.avif": 252401
           }
         }
       },
@@ -182,12 +182,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 194227,
-            "diferencias-claro-1280.webp": 255888,
-            "diferencias-claro-2560.avif": 397628,
-            "diferencias-oscuro-1280.avif": 203686,
-            "diferencias-oscuro-1280.webp": 278302,
-            "diferencias-oscuro-2560.avif": 302424
+            "diferencias-claro-1280.avif": 194167,
+            "diferencias-claro-1280.webp": 255792,
+            "diferencias-claro-2560.avif": 397353,
+            "diferencias-oscuro-1280.avif": 203791,
+            "diferencias-oscuro-1280.webp": 278306,
+            "diferencias-oscuro-2560.avif": 302358
           }
         },
         "en": {
@@ -195,12 +195,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 193475,
-            "diferencias-claro-1280.webp": 254690,
-            "diferencias-claro-2560.avif": 455422,
-            "diferencias-oscuro-1280.avif": 202447,
-            "diferencias-oscuro-1280.webp": 276036,
-            "diferencias-oscuro-2560.avif": 300870
+            "diferencias-claro-1280.avif": 193389,
+            "diferencias-claro-1280.webp": 254722,
+            "diferencias-claro-2560.avif": 455307,
+            "diferencias-oscuro-1280.avif": 202424,
+            "diferencias-oscuro-1280.webp": 276024,
+            "diferencias-oscuro-2560.avif": 300714
           }
         }
       },
@@ -210,12 +210,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 25719,
-            "lotes-claro-1280.webp": 50742,
-            "lotes-claro-2560.avif": 58081,
-            "lotes-oscuro-1280.avif": 25723,
-            "lotes-oscuro-1280.webp": 39674,
-            "lotes-oscuro-2560.avif": 32223
+            "lotes-claro-1280.avif": 29606,
+            "lotes-claro-1280.webp": 51786,
+            "lotes-claro-2560.avif": 60743,
+            "lotes-oscuro-1280.avif": 26615,
+            "lotes-oscuro-1280.webp": 40736,
+            "lotes-oscuro-2560.avif": 33562
           }
         },
         "en": {
@@ -223,12 +223,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 27522,
-            "lotes-claro-1280.webp": 53104,
-            "lotes-claro-2560.avif": 61063,
-            "lotes-oscuro-1280.avif": 26782,
-            "lotes-oscuro-1280.webp": 41748,
-            "lotes-oscuro-2560.avif": 34386
+            "lotes-claro-1280.avif": 30785,
+            "lotes-claro-1280.webp": 54030,
+            "lotes-claro-2560.avif": 62599,
+            "lotes-oscuro-1280.avif": 28132,
+            "lotes-oscuro-1280.webp": 42444,
+            "lotes-oscuro-2560.avif": 35683
           }
         }
       },
@@ -238,12 +238,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 45398,
-            "agentes-claro-1280.webp": 74324,
-            "agentes-claro-2560.avif": 114967,
-            "agentes-oscuro-1280.avif": 46011,
-            "agentes-oscuro-1280.webp": 55286,
-            "agentes-oscuro-2560.avif": 62387
+            "agentes-claro-1280.avif": 44353,
+            "agentes-claro-1280.webp": 74320,
+            "agentes-claro-2560.avif": 111204,
+            "agentes-oscuro-1280.avif": 46012,
+            "agentes-oscuro-1280.webp": 55264,
+            "agentes-oscuro-2560.avif": 62371
           }
         },
         "en": {
@@ -251,12 +251,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 42453,
-            "agentes-claro-1280.webp": 71616,
-            "agentes-claro-2560.avif": 104268,
-            "agentes-oscuro-1280.avif": 44061,
-            "agentes-oscuro-1280.webp": 52780,
-            "agentes-oscuro-2560.avif": 59240
+            "agentes-claro-1280.avif": 42462,
+            "agentes-claro-1280.webp": 71610,
+            "agentes-claro-2560.avif": 104230,
+            "agentes-oscuro-1280.avif": 44044,
+            "agentes-oscuro-1280.webp": 52772,
+            "agentes-oscuro-2560.avif": 59261
           }
         }
       },
@@ -266,12 +266,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 83403,
-            "vectorizar-claro-1280.webp": 136940,
-            "vectorizar-claro-2560.avif": 174178,
-            "vectorizar-oscuro-1280.avif": 90732,
-            "vectorizar-oscuro-1280.webp": 151104,
-            "vectorizar-oscuro-2560.avif": 116625
+            "vectorizar-claro-1280.avif": 82917,
+            "vectorizar-claro-1280.webp": 136946,
+            "vectorizar-claro-2560.avif": 168686,
+            "vectorizar-oscuro-1280.avif": 89759,
+            "vectorizar-oscuro-1280.webp": 149696,
+            "vectorizar-oscuro-2560.avif": 115760
           }
         },
         "en": {
@@ -279,12 +279,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 82449,
-            "vectorizar-claro-1280.webp": 135926,
-            "vectorizar-claro-2560.avif": 172905,
-            "vectorizar-oscuro-1280.avif": 91070,
-            "vectorizar-oscuro-1280.webp": 149384,
-            "vectorizar-oscuro-2560.avif": 113575
+            "vectorizar-claro-1280.avif": 82216,
+            "vectorizar-claro-1280.webp": 136006,
+            "vectorizar-claro-2560.avif": 183108,
+            "vectorizar-oscuro-1280.avif": 88697,
+            "vectorizar-oscuro-1280.webp": 148554,
+            "vectorizar-oscuro-2560.avif": 112399
           }
         }
       }
@@ -296,12 +296,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 123253,
-            "estudio-claro-1280.webp": 181278,
-            "estudio-claro-2560.avif": 451313,
-            "estudio-oscuro-1280.avif": 117319,
-            "estudio-oscuro-1280.webp": 196762,
-            "estudio-oscuro-2560.avif": 197479
+            "estudio-claro-1280.avif": 123363,
+            "estudio-claro-1280.webp": 181302,
+            "estudio-claro-2560.avif": 451138,
+            "estudio-oscuro-1280.avif": 117306,
+            "estudio-oscuro-1280.webp": 196694,
+            "estudio-oscuro-2560.avif": 197640
           }
         },
         "en": {
@@ -309,12 +309,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 121770,
-            "estudio-claro-1280.webp": 179074,
-            "estudio-claro-2560.avif": 385707,
-            "estudio-oscuro-1280.avif": 116211,
-            "estudio-oscuro-1280.webp": 194186,
-            "estudio-oscuro-2560.avif": 196168
+            "estudio-claro-1280.avif": 121893,
+            "estudio-claro-1280.webp": 179078,
+            "estudio-claro-2560.avif": 448969,
+            "estudio-oscuro-1280.avif": 116162,
+            "estudio-oscuro-1280.webp": 194170,
+            "estudio-oscuro-2560.avif": 196184
           }
         }
       },
@@ -324,12 +324,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 193782,
-            "diferencias-claro-1280.webp": 214276,
-            "diferencias-claro-2560.avif": 577966,
-            "diferencias-oscuro-1280.avif": 177392,
-            "diferencias-oscuro-1280.webp": 228832,
-            "diferencias-oscuro-2560.avif": 243680
+            "diferencias-claro-1280.avif": 193727,
+            "diferencias-claro-1280.webp": 214260,
+            "diferencias-claro-2560.avif": 499010,
+            "diferencias-oscuro-1280.avif": 177394,
+            "diferencias-oscuro-1280.webp": 228858,
+            "diferencias-oscuro-2560.avif": 243695
           }
         },
         "en": {
@@ -337,12 +337,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 192475,
-            "diferencias-claro-1280.webp": 211872,
-            "diferencias-claro-2560.avif": 578141,
-            "diferencias-oscuro-1280.avif": 175238,
-            "diferencias-oscuro-1280.webp": 226040,
-            "diferencias-oscuro-2560.avif": 242224
+            "diferencias-claro-1280.avif": 192453,
+            "diferencias-claro-1280.webp": 211836,
+            "diferencias-claro-2560.avif": 578223,
+            "diferencias-oscuro-1280.avif": 175217,
+            "diferencias-oscuro-1280.webp": 226016,
+            "diferencias-oscuro-2560.avif": 242103
           }
         }
       },
@@ -352,12 +352,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 28004,
-            "lotes-claro-1280.webp": 61790,
-            "lotes-claro-2560.avif": 59150,
-            "lotes-oscuro-1280.avif": 28567,
-            "lotes-oscuro-1280.webp": 59416,
-            "lotes-oscuro-2560.avif": 34094
+            "lotes-claro-1280.avif": 28809,
+            "lotes-claro-1280.webp": 63096,
+            "lotes-claro-2560.avif": 61410,
+            "lotes-oscuro-1280.avif": 29461,
+            "lotes-oscuro-1280.webp": 60916,
+            "lotes-oscuro-2560.avif": 35326
           }
         },
         "en": {
@@ -365,12 +365,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 29720,
-            "lotes-claro-1280.webp": 64802,
-            "lotes-claro-2560.avif": 63418,
-            "lotes-oscuro-1280.avif": 29148,
-            "lotes-oscuro-1280.webp": 61394,
-            "lotes-oscuro-2560.avif": 35577
+            "lotes-claro-1280.avif": 29065,
+            "lotes-claro-1280.webp": 64752,
+            "lotes-claro-2560.avif": 62957,
+            "lotes-oscuro-1280.avif": 29742,
+            "lotes-oscuro-1280.webp": 62600,
+            "lotes-oscuro-2560.avif": 36685
           }
         }
       },
@@ -380,12 +380,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 46346,
-            "agentes-claro-1280.webp": 76114,
-            "agentes-claro-2560.avif": 92366,
-            "agentes-oscuro-1280.avif": 47633,
-            "agentes-oscuro-1280.webp": 74084,
-            "agentes-oscuro-2560.avif": 56608
+            "agentes-claro-1280.avif": 47926,
+            "agentes-claro-1280.webp": 76156,
+            "agentes-claro-2560.avif": 100373,
+            "agentes-oscuro-1280.avif": 47024,
+            "agentes-oscuro-1280.webp": 74144,
+            "agentes-oscuro-2560.avif": 56582
           }
         },
         "en": {
@@ -393,12 +393,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 45512,
-            "agentes-claro-1280.webp": 74506,
-            "agentes-claro-2560.avif": 95346,
-            "agentes-oscuro-1280.avif": 46358,
-            "agentes-oscuro-1280.webp": 72920,
-            "agentes-oscuro-2560.avif": 54757
+            "agentes-claro-1280.avif": 45695,
+            "agentes-claro-1280.webp": 74528,
+            "agentes-claro-2560.avif": 95304,
+            "agentes-oscuro-1280.avif": 46693,
+            "agentes-oscuro-1280.webp": 72938,
+            "agentes-oscuro-2560.avif": 54889
           }
         }
       },
@@ -408,12 +408,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 75776,
-            "vectorizar-claro-1280.webp": 111566,
-            "vectorizar-claro-2560.avif": 135838,
-            "vectorizar-oscuro-1280.avif": 74907,
-            "vectorizar-oscuro-1280.webp": 121750,
-            "vectorizar-oscuro-2560.avif": 90589
+            "vectorizar-claro-1280.avif": 75078,
+            "vectorizar-claro-1280.webp": 111494,
+            "vectorizar-claro-2560.avif": 135554,
+            "vectorizar-oscuro-1280.avif": 76240,
+            "vectorizar-oscuro-1280.webp": 120564,
+            "vectorizar-oscuro-2560.avif": 89837
           }
         },
         "en": {
@@ -421,12 +421,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 74790,
-            "vectorizar-claro-1280.webp": 109894,
-            "vectorizar-claro-2560.avif": 134988,
-            "vectorizar-oscuro-1280.avif": 76193,
-            "vectorizar-oscuro-1280.webp": 120270,
-            "vectorizar-oscuro-2560.avif": 90551
+            "vectorizar-claro-1280.avif": 74133,
+            "vectorizar-claro-1280.webp": 109846,
+            "vectorizar-claro-2560.avif": 141324,
+            "vectorizar-oscuro-1280.avif": 75222,
+            "vectorizar-oscuro-1280.webp": 119176,
+            "vectorizar-oscuro-2560.avif": 89691
           }
         }
       }
@@ -438,12 +438,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 136268,
-            "estudio-claro-1280.webp": 172834,
-            "estudio-claro-2560.avif": 981625,
-            "estudio-oscuro-1280.avif": 134861,
-            "estudio-oscuro-1280.webp": 191378,
-            "estudio-oscuro-2560.avif": 261975
+            "estudio-claro-1280.avif": 145855,
+            "estudio-claro-1280.webp": 187666,
+            "estudio-claro-2560.avif": 1101317,
+            "estudio-oscuro-1280.avif": 134834,
+            "estudio-oscuro-1280.webp": 191376,
+            "estudio-oscuro-2560.avif": 262238
           }
         },
         "en": {
@@ -451,12 +451,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "estudio-claro-1280.avif": 133875,
-            "estudio-claro-1280.webp": 170520,
-            "estudio-claro-2560.avif": 976428,
-            "estudio-oscuro-1280.avif": 133032,
-            "estudio-oscuro-1280.webp": 189216,
-            "estudio-oscuro-2560.avif": 257530
+            "estudio-claro-1280.avif": 133922,
+            "estudio-claro-1280.webp": 170512,
+            "estudio-claro-2560.avif": 976342,
+            "estudio-oscuro-1280.avif": 133023,
+            "estudio-oscuro-1280.webp": 189232,
+            "estudio-oscuro-2560.avif": 257703
           }
         }
       },
@@ -466,12 +466,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 188759,
-            "diferencias-claro-1280.webp": 201960,
-            "diferencias-claro-2560.avif": 1223604,
-            "diferencias-oscuro-1280.avif": 194469,
-            "diferencias-oscuro-1280.webp": 222274,
-            "diferencias-oscuro-2560.avif": 294466
+            "diferencias-claro-1280.avif": 82581,
+            "diferencias-claro-1280.webp": 130710,
+            "diferencias-claro-2560.avif": 287231,
+            "diferencias-oscuro-1280.avif": 194637,
+            "diferencias-oscuro-1280.webp": 222284,
+            "diferencias-oscuro-2560.avif": 294439
           }
         },
         "en": {
@@ -479,12 +479,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "diferencias-claro-1280.avif": 186334,
-            "diferencias-claro-1280.webp": 199334,
-            "diferencias-claro-2560.avif": 1219512,
-            "diferencias-oscuro-1280.avif": 81047,
-            "diferencias-oscuro-1280.webp": 142026,
-            "diferencias-oscuro-2560.avif": 100932
+            "diferencias-claro-1280.avif": 186299,
+            "diferencias-claro-1280.webp": 199322,
+            "diferencias-claro-2560.avif": 1219461,
+            "diferencias-oscuro-1280.avif": 191995,
+            "diferencias-oscuro-1280.webp": 219334,
+            "diferencias-oscuro-2560.avif": 290374
           }
         }
       },
@@ -494,12 +494,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 71186,
-            "lotes-claro-1280.webp": 58310,
-            "lotes-claro-2560.avif": 131747,
-            "lotes-oscuro-1280.avif": 30812,
-            "lotes-oscuro-1280.webp": 71852,
-            "lotes-oscuro-2560.avif": 37821
+            "lotes-claro-1280.avif": 51517,
+            "lotes-claro-1280.webp": 59788,
+            "lotes-claro-2560.avif": 137217,
+            "lotes-oscuro-1280.avif": 31824,
+            "lotes-oscuro-1280.webp": 73208,
+            "lotes-oscuro-2560.avif": 38898
           }
         },
         "en": {
@@ -507,12 +507,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "lotes-claro-1280.avif": 75190,
-            "lotes-claro-1280.webp": 60262,
-            "lotes-claro-2560.avif": 137568,
-            "lotes-oscuro-1280.avif": 31628,
-            "lotes-oscuro-1280.webp": 73940,
-            "lotes-oscuro-2560.avif": 39783
+            "lotes-claro-1280.avif": 76651,
+            "lotes-claro-1280.webp": 61186,
+            "lotes-claro-2560.avif": 142476,
+            "lotes-oscuro-1280.avif": 32384,
+            "lotes-oscuro-1280.webp": 75290,
+            "lotes-oscuro-2560.avif": 40841
           }
         }
       },
@@ -522,12 +522,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 111129,
-            "agentes-claro-1280.webp": 76008,
-            "agentes-claro-2560.avif": 198748,
-            "agentes-oscuro-1280.avif": 57915,
-            "agentes-oscuro-1280.webp": 94548,
-            "agentes-oscuro-2560.avif": 69637
+            "agentes-claro-1280.avif": 75022,
+            "agentes-claro-1280.webp": 75988,
+            "agentes-claro-2560.avif": 198622,
+            "agentes-oscuro-1280.avif": 57954,
+            "agentes-oscuro-1280.webp": 94558,
+            "agentes-oscuro-2560.avif": 69578
           }
         },
         "en": {
@@ -535,12 +535,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "agentes-claro-1280.avif": 79879,
-            "agentes-claro-1280.webp": 72898,
-            "agentes-claro-2560.avif": 193176,
-            "agentes-oscuro-1280.avif": 54609,
-            "agentes-oscuro-1280.webp": 90908,
-            "agentes-oscuro-2560.avif": 67779
+            "agentes-claro-1280.avif": 79966,
+            "agentes-claro-1280.webp": 72906,
+            "agentes-claro-2560.avif": 193097,
+            "agentes-oscuro-1280.avif": 54639,
+            "agentes-oscuro-1280.webp": 90904,
+            "agentes-oscuro-2560.avif": 67749
           }
         }
       },
@@ -550,12 +550,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 85066,
-            "vectorizar-claro-1280.webp": 104336,
-            "vectorizar-claro-2560.avif": 299756,
-            "vectorizar-oscuro-1280.avif": 80996,
-            "vectorizar-oscuro-1280.webp": 116664,
-            "vectorizar-oscuro-2560.avif": 111487
+            "vectorizar-claro-1280.avif": 80074,
+            "vectorizar-claro-1280.webp": 104210,
+            "vectorizar-claro-2560.avif": 298896,
+            "vectorizar-oscuro-1280.avif": 76078,
+            "vectorizar-oscuro-1280.webp": 115398,
+            "vectorizar-oscuro-2560.avif": 112607
           }
         },
         "en": {
@@ -563,12 +563,12 @@
           "alto": 1600,
           "propia": true,
           "pesos": {
-            "vectorizar-claro-1280.avif": 76324,
-            "vectorizar-claro-1280.webp": 104002,
-            "vectorizar-claro-2560.avif": 297459,
-            "vectorizar-oscuro-1280.avif": 75870,
-            "vectorizar-oscuro-1280.webp": 115314,
-            "vectorizar-oscuro-2560.avif": 110117
+            "vectorizar-claro-1280.avif": 84009,
+            "vectorizar-claro-1280.webp": 103830,
+            "vectorizar-claro-2560.avif": 296677,
+            "vectorizar-oscuro-1280.avif": 74990,
+            "vectorizar-oscuro-1280.webp": 114144,
+            "vectorizar-oscuro-2560.avif": 111355
           }
         }
       }

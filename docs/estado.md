@@ -4,6 +4,12 @@
 
 ## Dónde se paró, y por dónde se sigue
 
+> **PARADA AQUÍ (2026-12-10, mediodía): la 1.1.5, preparada para etiquetar** (el cliente: «Saca la 1.1.5 ahora
+> con este arreglo»). Solo lleva la ADR 0042: en Fedora con el `.rpm`, la ventana instala la actualización con
+> `pkexec dnf install -y` (RPM 6.1 de Fedora 45 no instalaba sin la clave dada de alta). Visto por el cliente en
+> su Fedora KDE con una compilación de prueba (rama `prueba-rpm-dnf`, que se borra al publicar). Notas en
+> `.github/notas/v1.1.5.md`; sin capturas ni medidas nuevas. Al etiquetar: revisar el borrador y publicar.
+
 > **PARADA AQUÍ (2026-12-10): la v1.1.4, publicada** (08:16 UTC, con el sí del cliente). El trabajo de macOS que
 > faltaba salió al tercer intento y `publicar.yml` acabó en verde con los seis humos. Borrador revisado entero: 51
 > ficheros con los nombres de la 1.1.3, 50 sumas, 20 copias idénticas, 9 `.sig` y las 18 plataformas de

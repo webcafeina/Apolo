@@ -10,9 +10,9 @@
 > con una compilación de prueba (rama `prueba-rpm-dnf`, ya borrada). Borrador revisado entero (51 ficheros, 50
 > sumas, 20 copias, firmas y procedencia, el `.rpm` con el código de dnf, el sol igual que en la 1.1.4). Web,
 > Homebrew, registro MCP, recetas, Chocolatey y winget (PR **#502491**) en verde. **Nuevo en Security**: tres avisos
-> de `css-what` en la web, a la deuda (decisión del cliente: esperar a `svgo`/Astro). **Siguiente**: el cliente
-> instala la 1.1.5 desde cero en Fedora KDE (doble clic en Discover); la prueba de que la 1.1.5 se actualiza sola
-> llega con la próxima versión.
+> de `css-what` en la web, a la deuda (decisión del cliente: esperar a `svgo`/Astro). El cliente instaló la 1.1.5
+> desde cero en su Fedora KDE con doble clic en Discover: «funciona bien». **Siguiente**: ver que la 1.1.5 se
+> actualiza sola en Fedora llega con la próxima versión.
 
 > **2026-12-10, mañana: la v1.1.4, publicada** (08:16 UTC, con el sí del cliente). El trabajo de macOS que
 > faltaba salió al tercer intento y `publicar.yml` acabó en verde con los seis humos. Borrador revisado entero: 51

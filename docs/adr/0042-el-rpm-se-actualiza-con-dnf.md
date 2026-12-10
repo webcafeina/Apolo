@@ -1,6 +1,6 @@
 # ADR 0042 — En Fedora, la ventana instala la actualización con dnf
 
-**Fecha:** 2026-12-10 · **Estado:** hecha, sin publicar ni ver en una máquina
+**Fecha:** 2026-12-10 · **Estado:** hecha y vista en la Fedora KDE del cliente; sin publicar
 
 ## Contexto
 
@@ -59,5 +59,8 @@ instala con **`pkexec dnf install -y <paquete>`** y se reinicia (`instalar_noved
   solo en la 45; con la clave dada de alta, instala; `dnf install -y` del fichero sobre la 1.1.3 instala en la
   45 sin la clave (3 s, con los metadatos ya bajados), y `dnf upgrade --refresh` después va bien;
   `rpmkeys --import` en `%post` falla.
-- **Sin ver**: la ventana con el cambio en Fedora KDE de verdad (pkexec con el agente de KDE, el reinicio y la
-  banda); el código de Rust de la ventana solo se compila en CI.
+- **Visto por el cliente** el 2026-12-10 en su Fedora KDE (ARM): desinstaló Apolo, quitó la clave
+  (`rpmkeys --delete ca21cd7ab7fa57fc`), instaló con doble clic en Discover una compilación de prueba con el
+  cambio y el número 1.1.3 (rama `prueba-rpm-dnf`, run 48511714004), «Buscar ahora» le ofreció la 1.1.4 y se
+  instaló bien desde la banda.
+- **Sin ver**: Fedora x86_64 y openSUSE (que sigue con el plugin); ni el caso de cancelar la contraseña.

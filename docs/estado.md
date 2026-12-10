@@ -1,23 +1,17 @@
 # Estado
 
-Última actualización: **2026-12-09**
+Última actualización: **2026-12-10**
 
 ## Dónde se paró, y por dónde se sigue
 
-> **PARADA AQUÍ (2026-12-09, 19:15 UTC): la v1.1.4 está etiquetada y su borrador, a medias.** El cliente dio
-> el vectorizado por bueno y el sí explícito para publicar «todo». Etiqueta `v1.1.4` en `ad1fa58` (CI en verde;
-> Security sin novedades). `publicar.yml` (run **48369079985**): los cinco instaladores y cuatro de las cinco CLI
-> compilaron bien; **`cli-macos-universal` se canceló dos veces sin empezar** («The job was not acquired by Runner
-> of type hosted», falta de máquinas macOS de GitHub, trampas.md) y está en su tercer intento, que a las 19:13 ya
-> tenía máquina. El borrador tiene 25 ficheros (la 1.1.3 tenía 51: faltan los de `adjuntar`). **Mañana**:
-> 1. `gh run view 48369079985`: si `cli-macos-universal`, `adjuntar` y `humo` están en verde, seguir en 2; si no,
->    `gh run rerun 48369079985 --failed` y esperar.
-> 2. Revisar el borrador como el de la 1.1.3 (51 ficheros, `latest.json` con sus 18 entradas, notas de
->    `.github/notas/v1.1.4.md`) y **publicarlo** (el sí del cliente ya está dado). Con la Release se despliega la
->    web (el run `Web` del push falló en `deploy-pages`, «No artifacts named github-pages»: no importa, la web va
->    con la Release) y `canales.yml` sube Chocolatey y winget.
-> 3. Comprobar la web publicada (el sol: 87,2 y 7 KB), pasar `scripts/seguridad-github.sh` y avisar al cliente.
-> 4. Subir el commit local de documentación (este estado, sesiones y trampas), que no se empujó al cerrar.
+> **PARADA AQUÍ (2026-12-10): la v1.1.4, publicada** (08:16 UTC, con el sí del cliente). El trabajo de macOS que
+> faltaba salió al tercer intento y `publicar.yml` acabó en verde con los seis humos. Borrador revisado entero: 51
+> ficheros con los nombres de la 1.1.3, 50 sumas, 20 copias idénticas, 9 `.sig` y las 18 plataformas de
+> `latest.json` con firma válida, procedencia 51/51, `apolo` y `apolo-mcp` 1.1.4, y el sol con la CLI de la Release
+> da los mismos bytes que la web en los cuatro formatos (SVG 6.992, nota 87,2). Al publicar: web (portada y guía de
+> vectorizar con la 1.1.4), Homebrew, registro MCP, recetas, Chocolatey y winget (PR **#502370**, espera
+> moderador), todo en verde. Security sin novedades. **Siguiente**: que el cliente vea la 1.1.4 actualizando
+> (sobre todo vectorizar en su Mac), y lo que diga `siguiente.md`.
 
 > **2026-12-09**: Security sin novedades (los 7 de Scorecard de siempre). **Chocolatey aprobó la 1.1.2 y la 1.1.3
 > el 2-dic.** La prueba de `choco install apolo` (el marcador del gestor) **queda aplazada por decisión del cliente**:

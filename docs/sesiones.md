@@ -4,6 +4,19 @@ Bitácora: qué se hizo en cada sesión, la más reciente arriba. La plantilla e
 
 ---
 
+## 2026-12-10 · La 1.1.4, publicada
+
+- Al empezar: Security sin novedades (los 7 de Scorecard de siempre). `publicar.yml` (48369079985) acabó en verde
+  por la noche: `cli-macos-universal` consiguió máquina al tercer intento, y `adjuntar` y los seis humos pasaron.
+- **Borrador revisado** como el de la 1.1.3: 51 ficheros con los mismos nombres, 50 sumas, 20 copias idénticas,
+  9 `.sig` y 18 plataformas de `latest.json` válidas (`verificar_firmas.py`), procedencia 51/51, `apolo` y
+  `apolo-mcp` 1.1.4 en Linux, y el sol con la CLI de la Release igual byte a byte que la web (SVG, PDF, EPS, DXF).
+- **v1.1.4 publicada** a las 08:16 UTC (el sí del cliente, de ayer). Web, Homebrew, registro MCP, recetas,
+  Chocolatey y winget (PR #502370) en verde; la web en directo da la 1.1.4 y la guía de vectorizar el 87,2.
+- Queda: que el cliente la vea actualizando.
+
+---
+
 ## 2026-12-09 (tarde) · Vectorizar dado por bueno; la 1.1.4, etiquetada
 
 - **ADR 0041, puntos 15 a 17**: la línea fina del cohete, la costura rosa del arcoíris (una recta de 20 px o más

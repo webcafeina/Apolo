@@ -145,6 +145,8 @@ export interface Plataforma {
   /** En Linux, el gestor de paquetes que lleva Apolo, si no es el suyo («pacman», con el paquete
    *  del AUR): entonces no se actualiza sola (ADR 0030). En el navegador, `?gestor=pacman`. */
   gestor?: string | null;
+  /** En Linux con el `.rpm` y dnf, la novedad se instala con dnf y no con el plugin (ADR 0042). */
+  dnf?: boolean;
   /** En Linux, el escritorio: «gnome», «kde» u «otro», que se ve como GNOME (ADR 0031). En el
    *  navegador, `?escritorio=kde`. */
   escritorio?: string;

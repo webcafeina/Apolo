@@ -3,14 +3,16 @@
 // dice, y en dos pasos —«Descargar» y «Instalar y reiniciar»— se instala sin
 // volver a pasar por el instalador.
 //
-// Quien baja, comprueba la firma e instala es tauri-plugin-updater. Aquí solo
+// Quien baja, comprueba la firma e instala es tauri-plugin-updater; en Linux con
+// el .rpm y dnf, instala Rust con dnf (ADR 0042). Aquí solo
 // está la puerta de las 24 horas (en Rust, `reservar_comprobacion`) y una capa
 // fina que deja probar la banda en el navegador: con `?novedad=9.9.9` en la URL
 // aparece una versión nueva de mentira que se «descarga» sola.
 
+import { Channel, invoke } from "@tauri-apps/api/core";
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
-import { enTauri, reservarComprobacion } from "./puente";
+import { enTauri, plataforma, reservarComprobacion } from "./puente";
 
 export interface Avance {
   bytes: number;
@@ -48,6 +50,23 @@ function deTauri(u: Update): Novedad {
     async instalarYReiniciar() {
       await u.install();
       await relaunch();
+    },
+  };
+}
+
+// Con el .rpm y dnf (ADR 0042): baja y comprueba la firma el mismo plugin, desde
+// Rust, e instala `pkexec dnf install -y`, que no necesita la clave del paquete
+// dada de alta (Fedora 45). Rust reinicia Apolo al acabar.
+function conDnf(version: string): Novedad {
+  return {
+    version,
+    async descargar(alAvanzar) {
+      const avance = new Channel<Avance>();
+      avance.onmessage = alAvanzar;
+      await invoke("bajar_novedad_rpm", { avance });
+    },
+    async instalarYReiniciar() {
+      await invoke("instalar_novedad_rpm");
     },
   };
 }
@@ -90,5 +109,10 @@ export async function buscar(forzar: boolean): Promise<Novedad | null> {
   if (v !== null) return deMentira(v);
   if (!enTauri()) return null;
   const u = await check();
-  return u ? deTauri(u) : null;
+  if (!u) return null;
+  const dnf = await plataforma().then(
+    (p) => !!p.dnf,
+    () => false,
+  );
+  return dnf ? conDnf(u.version) : deTauri(u);
 }

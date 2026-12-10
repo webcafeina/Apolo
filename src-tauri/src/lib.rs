@@ -20,6 +20,7 @@ use apolo_servicio::{
 use tauri::State;
 use tauri::http::{Response, StatusCode, header};
 
+mod actualizar_rpm;
 #[cfg(target_os = "macos")]
 mod menu_macos;
 #[cfg(target_os = "linux")]
@@ -87,6 +88,9 @@ struct Plataforma {
     /// sola: en Arch, su actualizador haría `dpkg -i`; en Windows, el gestor se
     /// quedaría viendo una versión vieja.
     gestor: Option<String>,
+    /// En Linux con el `.rpm` y dnf, la novedad se instala con dnf y no con el
+    /// plugin, que usa `rpm -U` y en Fedora 45 falla sin la clave (ADR 0042).
+    dnf: bool,
     /// En Linux, el escritorio: `gnome`, `kde` u `otro` (ventana_linux.rs, ADR
     /// 0031). La interfaz lo pone en `<html data-escritorio>`.
     escritorio: &'static str,
@@ -107,6 +111,7 @@ fn plataforma() -> Plataforma {
         botones: botones_ventana(),
         esquinas: esquinas(),
         gestor: gestor(),
+        dnf: actualizar_rpm::con_dnf(),
         escritorio: escritorio(),
     }
 }
@@ -466,6 +471,7 @@ pub fn arrancar() {
         // instalador de la Release, comprueba su firma y lo instala; `process`
         // reinicia después.
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(actualizar_rpm::Bajada::default())
         .plugin(tauri_plugin_process::init())
         // «Mostrar en la carpeta» al acabar un lote.
         .plugin(tauri_plugin_opener::init())
@@ -538,7 +544,9 @@ pub fn arrancar() {
             estado_lote,
             cancelar_lote,
             agentes,
-            crear_mcpb
+            crear_mcpb,
+            actualizar_rpm::bajar_novedad_rpm,
+            actualizar_rpm::instalar_novedad_rpm
         ])
         .run(tauri::generate_context!())
         .expect("No se pudo arrancar Apolo");

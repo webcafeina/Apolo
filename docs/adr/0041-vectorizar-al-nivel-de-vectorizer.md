@@ -1,6 +1,6 @@
 # ADR 0041 — Vectorizar al nivel de Vectorizer.ai: texto fino, bandas y bordes
 
-**Fecha:** 2026-12-09 · **Estado:** hecha en el motor (`crates/vector`); sin publicar, va en la próxima versión
+**Fecha:** 2026-12-09 · **Estado:** hecha en el motor (`crates/vector`); publicada en la 1.1.4 (2026-12-10)
 
 ## Contexto
 

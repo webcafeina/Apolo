@@ -813,3 +813,12 @@ verde. Pasó dos veces seguidas con la v1.1.4; `gh run rerun <id> --failed` lo v
 y `humo`), y la tercera consiguió máquina. Mientras tanto el borrador se queda con la mitad de los ficheros: no se
 publica hasta que `adjuntar` acabe en verde. (2026-12-09)
 
+## Fedora 45 (RPM 6.1) no instala un `.rpm` firmado con una clave que no conoce
+
+`rpm -U` da «Header OpenPGP V4 RSA/SHA256 signature, key ID ca21cd7ab7fa57fc: NOKEY» y luego «package … does
+not verify», y sale con 2. RPM 4.20 (Fedora 42) y 6.0 (Fedora 43 y 44) solo avisan e instalan. `dnf install` de un
+fichero suelto sí lo instala («skipped OpenPGP checks for 1 package from repository: @commandline»), así que la
+clave no se importa hasta el primer `dnf` contra el repositorio. Y un `%post` no puede importarla: `rpmkeys --import`
+falla dentro de la transacción (el anillo es `rpmdb`). Se prueba en un momento con `docker run fedora:45` y los
+`.rpm` de dos versiones. (2026-12-10)
+

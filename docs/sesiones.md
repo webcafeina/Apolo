@@ -4,7 +4,7 @@ Bitácora: qué se hizo en cada sesión, la más reciente arriba. La plantilla e
 
 ---
 
-## 2026-12-10 · La 1.1.4, publicada
+## 2026-12-10 · La 1.1.4 y la 1.1.5, publicadas
 
 - Al empezar: Security sin novedades (los 7 de Scorecard de siempre). `publicar.yml` (48369079985) acabó en verde
   por la noche: `cli-macos-universal` consiguió máquina al tercer intento, y `adjuntar` y los seis humos pasaron.
@@ -13,7 +13,15 @@ Bitácora: qué se hizo en cada sesión, la más reciente arriba. La plantilla e
   `apolo-mcp` 1.1.4 en Linux, y el sol con la CLI de la Release igual byte a byte que la web (SVG, PDF, EPS, DXF).
 - **v1.1.4 publicada** a las 08:16 UTC (el sí del cliente, de ayer). Web, Homebrew, registro MCP, recetas,
   Chocolatey y winget (PR #502370) en verde; la web en directo da la 1.1.4 y la guía de vectorizar el 87,2.
-- Queda: que el cliente la vea actualizando.
+- El cliente la vio actualizar en todos sus sistemas **menos en Fedora KDE**: «error al instalar» desde la banda, y
+  con `sudo dnf update --refresh` sí. Causa, reproducida en contenedores de Fedora 42 a 45: RPM 6.1 (Fedora 45) no
+  instala un paquete con una clave que no conoce, y el `.rpm` instalado a mano nunca la da de alta (→ trampas.md).
+- **ADR 0042** (`4c25f00`): con el `.rpm` y dnf, la ventana instala con `pkexec dnf install -y`. El cliente pidió que
+  el `.rpm` de la web se actualice «de forma normal y cruzada con la consola». Visto por él en su Fedora KDE con una
+  compilación de prueba numerada 1.1.3 (instalada con doble clic en Discover, sin la clave): la 1.1.4 entró desde la
+  banda.
+- **v1.1.5 publicada** a las 11:16 UTC solo con eso (el cliente: «Saca la 1.1.5 ahora»). Borrador revisado entero;
+  todos los canales en verde (winget #502491). Security: tres avisos nuevos de `css-what` (web) → deuda.
 
 ---
 
